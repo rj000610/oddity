@@ -9,6 +9,7 @@
 	<meta property="og:title" content="Oddity — Collectibles & Curiosities">
 	<meta property="og:description" content="A thoughtfully gathered collection of vintage treasures, cult classics, and curiosities worth keeping close.">
 	<title>Oddity — Collectibles & Curiosities</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318251e'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='48' fill='%23d8e69a'%3EO%3C/text%3E%3C/svg%3E">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -558,8 +559,9 @@
 		const googleSignInError=error=>{
 			if(error.code==='auth/unauthorized-domain')return 'This site is not authorized in Firebase. Add its hostname under Authentication → Settings → Authorized domains.';
 			if(error.code==='auth/operation-not-allowed')return 'Google sign-in is disabled. Enable Google under Firebase Authentication → Sign-in method.';
+			if(error.code==='auth/invalid-oauth-client-id'||/requested action is invalid/i.test(error.message||''))return 'Google rejected the sign-in OAuth configuration. Confirm Google is enabled under Firebase Authentication → Sign-in method, its OAuth client belongs to this Firebase project, and this site’s hostname is listed under Authentication → Settings → Authorized domains.';
 			if(error.code==='auth/popup-blocked'||error.code==='auth/operation-not-supported-in-this-environment')return 'Google sign-in could not open a popup or redirect. Use the site over HTTPS (or localhost) and allow redirects for this site.';
-			if(error.code==='auth/permission-denied-on-the-service'||error.code==='auth/requests-to-this-api-identitytoolkit-googleapis-com-are-blocked')return 'Firebase Authentication returned HTTP 403. In Google Cloud Console for project digital-showroom-838e2, check that Identity Toolkit API is enabled and allowed by this web API key’s restrictions. If the key uses HTTP referrer restrictions, allow localhost:8765 and your production site.';
+			if(error.code==='auth/permission-denied-on-the-service'||error.code==='auth/requests-to-this-api-identitytoolkit-googleapis-com-are-blocked')return 'Firebase Authentication returned HTTP 403. In Google Cloud Console for project digital-showroom-838e2, enable the Identity Toolkit API and confirm this Firebase API key is allowed to use it. If the key has HTTP referrer restrictions, allow '+window.location.origin+'.';
 			if(error.code==='auth/popup-closed-by-user')return 'Google sign-in was cancelled.';
 			if(error.code==='auth/cancelled-popup-request')return 'Another Google sign-in request is already in progress. Please wait and try again.';
 			if(error.code==='auth/network-request-failed')return 'Google sign-in could not reach Firebase. Check your internet connection and try again.';
