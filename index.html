@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#18251e">
+	<meta name="description" content="A thoughtfully gathered collection of vintage treasures, cult classics, and curiosities worth keeping close.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Oddity — Collectibles & Curiosities">
+	<meta property="og:description" content="A thoughtfully gathered collection of vintage treasures, cult classics, and curiosities worth keeping close.">
+	<title>Oddity — Collectibles & Curiosities</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--ink: #18251e;
+			--cream: #f4f0e5;
+			--paper: #fbf9f2;
+			--green: #415b43;
+			--lime: #d8e69a;
+			--muted: #777a70;
+			--line: #dedbcf;
+			--serif: "Playfair Display", Georgia, serif;
+			--sans: "DM Sans", Arial, sans-serif;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+		a { color: inherit; text-decoration: none; }
+		button, input, textarea, select { font: inherit; }
+		button { cursor: pointer; }
+		:focus-visible { outline: 3px solid #9caf65; outline-offset: 3px; }
+		.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; transform: translateY(-150%); padding: 10px 14px; background: var(--ink); color: white; }
+		.skip-link:focus { transform: translateY(0); }
+
+		.announcement {
+			padding: 9px 16px;
+			text-align: center;
+			background: var(--green);
+			color: white;
+			font-size: 10px;
+			letter-spacing: .13em;
+			text-transform: uppercase;
+		}
+		.announcement b { color: var(--lime); }
+		header {
+			position: sticky;
+			z-index: 10;
+			top: 0;
+			height: 74px;
+			padding: 0 7%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: rgba(244, 240, 229, .94);
+			border-bottom: 1px solid rgba(24, 37, 30, .1);
+			backdrop-filter: blur(12px);
+		}
+		.brand { font: 700 29px var(--serif); letter-spacing: -1.5px; }
+		.brand span { color: var(--green); }
+		.site-nav { display: flex; align-items: center; gap: 30px; }
+		.site-nav a { position: relative; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+		.site-nav a::after { content: ""; position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: var(--green); transform: scaleX(0); transition: transform .2s ease; }
+		.site-nav a:hover::after { transform: scaleX(1); }
+		.header-actions { display: flex; align-items: center; gap: 8px; }
+		.bag { border: 1px solid var(--ink); background: transparent; border-radius: 30px; padding: 9px 13px; font-size: 11px; }
+		.count { display: inline-grid; place-items: center; margin-left: 6px; width: 19px; height: 19px; border-radius: 50%; background: var(--lime); }
+
+		.hero {
+			position: relative;
+			min-height: 570px;
+			padding: 70px 9%;
+			display: grid;
+			grid-template-columns: 1.04fr .96fr;
+			align-items: center;
+			overflow: hidden;
+			background:
+				radial-gradient(ellipse at 82% 45%, rgba(190, 203, 150, .32), transparent 37%),
+				linear-gradient(115deg, #e9e5d7, #dce1cf 52%, #c7d2ba);
+		}
+		.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(38, 51, 31, .1) .7px, transparent .7px); background-size: 5px 5px; pointer-events: none; }
+		.hero-copy { position: relative; z-index: 1; }
+		.eyebrow { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+		.hero h1 { max-width: 620px; font: 600 clamp(50px, 6.6vw, 82px)/.98 var(--serif); letter-spacing: -3px; margin: 20px 0; }
+		.hero h1 em { color: var(--green); font-weight: 500; }
+		.hero-copy p { max-width: 390px; color: #565c50; font-size: 14px; line-height: 1.8; }
+		.cta { display: inline-flex; gap: 24px; align-items: center; margin-top: 17px; padding: 15px 19px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; transition: .2s ease; }
+		.cta:hover { background: var(--green); transform: translateY(-2px); }
+		.hero-art { position: relative; display: grid; place-items: center; height: 390px; }
+		.record { width: min(350px, 72vw); aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #9da77b 0 1px, #667754 2px 3px, #bec49a 4px 5px); box-shadow: 0 28px 55px rgba(37, 52, 30, .22); display: grid; place-items: center; transform: rotate(-12deg); }
+		.record::after { content: ""; width: 33%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ded8bd 0 8%, #ad7049 9% 12%, #e0d9bd 13%); box-shadow: 0 0 0 1px #605f48; }
+		.caption { position: absolute; right: 0; bottom: 15px; padding: 13px 15px; background: var(--paper); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 8px 22px rgba(23, 32, 24, .1); }
+		.stamp { position: absolute; bottom: 25px; left: 2%; width: 78px; height: 78px; border: 1px solid var(--green); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--green); font-size: 9px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-12deg); }
+
+		.ticker { overflow: hidden; padding: 13px; background: var(--lime); text-align: center; color: #384b32; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; word-spacing: 16px; }
+		.section { padding: 78px 8%; }
+		.section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 26px; }
+		.section h2 { font: 600 clamp(34px, 4vw, 47px)/1.1 var(--serif); letter-spacing: -1.4px; margin: 9px 0 0; }
+		.text-link { font-size: 11px; font-weight: 700; border-bottom: 1px solid; padding-bottom: 5px; }
+		.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+		.filter { border: 1px solid var(--line); border-radius: 25px; padding: 9px 14px; background: transparent; color: #55594f; font-size: 10px; }
+		.filter.active, .filter:hover { background: var(--ink); border-color: var(--ink); color: white; }
+		.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+		.product { min-width: 0; }
+		.product[hidden] { display: none; }
+		.product-image { height: 260px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, rgba(102, 114, 75, .15), transparent 60%), #e6e3d7; }
+		.product-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+		.product-photo[hidden] { display: none; }
+		.product-fallback { width: 112px; height: 112px; border: 1px solid rgba(79, 97, 67, .2); border-radius: 50%; display: grid; place-items: center; color: var(--green); background: rgba(251, 249, 242, .44); font: 600 38px var(--serif); letter-spacing: -1px; text-transform: uppercase; transition: transform .35s ease; }
+		.product:hover .product-fallback { transform: translateY(-5px) rotate(-4deg); }
+		.product-fallback[hidden] { display: none; }
+		.tag { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 7px 9px; background: var(--paper); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+		.add { position: absolute; z-index: 2; right: 11px; bottom: 11px; width: 37px; height: 37px; border: 0; border-radius: 50%; background: var(--paper); font-size: 20px; transition: .2s ease; }
+		.add:hover { background: var(--lime); transform: scale(1.05); }
+		.product-info { padding: 12px 2px; display: flex; justify-content: space-between; gap: 8px; }
+		.product-info h3 { margin: 0 0 5px; font: 500 15px var(--serif); }
+		.product-info p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+		.price { white-space: nowrap; font-size: 12px; font-weight: 700; padding-top: 2px; }
+		.owner-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--green); font: 600 21px var(--serif); text-transform: uppercase; }
+		.owner-fallback[hidden] { display: none; }
+
+		.story { position: relative; overflow: hidden; margin: 0 8% 75px; padding: 52px 8%; min-height: 290px; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; background: var(--green); color: #f7f3e8; }
+		.story .eyebrow { color: var(--lime); }
+		.story h2 { max-width: 470px; margin: 14px 0; font: 500 clamp(31px, 4vw, 46px)/1.12 var(--serif); }
+		.story p { max-width: 410px; color: #e0e5d8; font-size: 12px; line-height: 1.8; }
+		.story .cta { background: var(--lime); color: var(--ink); }
+		.story-symbol { justify-self: center; z-index: 1; font: 600 125px var(--serif); color: #f7f3e8; filter: drop-shadow(0 10px 15px rgba(17, 17, 17, .08)); }
+		.newsletter { text-align: center; padding: 0 7% 72px; }
+		.newsletter h2 { font: 600 36px var(--serif); margin: 8px; }
+		.newsletter p { font-size: 12px; color: var(--muted); }
+		.newsletter form { display: flex; max-width: 410px; margin: 22px auto 0; border-bottom: 1px solid var(--ink); }
+		.newsletter input { flex: 1; min-width: 0; padding: 12px 3px; border: 0; outline: 0; background: transparent; font-size: 11px; }
+		.newsletter button { border: 0; background: transparent; font-size: 10px; font-weight: 700; }
+		.message { height: 20px; padding-top: 7px; color: var(--green); font-size: 11px; }
+		footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; padding: 22px 8%; background: #e8e5d8; color: #666a5e; font-size: 10px; }
+		.footer-brand { font: 700 22px var(--serif); color: var(--ink); }
+		.toast { position: fixed; z-index: 30; left: 50%; bottom: 22px; transform: translate(-50%, 15px); padding: 13px 19px; background: var(--ink); color: white; font-size: 11px; opacity: 0; pointer-events: none; transition: .2s ease; }
+		.toast.show { opacity: 1; transform: translate(-50%, 0); }
+		.owner-button.active{padding:8px 11px;border-radius:20px;background:var(--lime);color:var(--ink)}
+		.header-actions{display:flex;align-items:center;gap:8px}
+		.owner-bar{display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 8%;background:var(--lime);border-bottom:1px solid #b2bfa0;font-size:11px}
+		.owner-bar.show{display:flex}
+		.owner-bar .owner-actions{flex-wrap:wrap;justify-content:flex-end}
+		@media(max-width:600px){.owner-bar{align-items:flex-start;flex-direction:column}}
+		#owner-dashboard{display:none;min-height:70vh;padding:64px 8%}
+		body.owner-mode main,body.owner-mode footer,body.owner-mode .announcement{display:none}
+		body.owner-mode #owner-dashboard{display:block}
+		body.owner-mode .site-nav,body.owner-mode #bag-button{display:none}
+		.owner-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+		.owner-heading h1{font:600 clamp(38px,5vw,56px)/1.05 var(--serif);margin:8px 0}
+		.owner-heading p{margin:0;color:var(--muted);font-size:12px}
+		.owner-profile{max-width:760px;margin:0 0 30px;padding:20px;background:var(--paper);border:1px solid var(--line)}
+		.owner-profile h2{margin:0 0 5px;font:500 22px var(--serif)}
+		.owner-profile>p,.profile-status{margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.6}
+		.owner-profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+		.owner-profile .field{margin-bottom:12px}
+		.profile-status{margin:12px 0 0}
+		@media(max-width:600px){.owner-profile-fields{grid-template-columns:1fr}}
+		.collector-panel{max-width:760px;padding:22px;background:var(--paper);border:1px solid var(--line)}
+		.collector-panel>p{color:var(--muted);font-size:12px;line-height:1.6}
+		.collector-auth{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+		.collector-auth button,.collector-profile button,.collector-search button{border:1px solid var(--ink);border-radius:22px;background:var(--ink);color:white;padding:10px 14px;font-size:10px;font-weight:700}
+		.collector-auth button.secondary{background:var(--paper);color:var(--ink)}
+		.collector-status{margin:10px 0;color:var(--muted);font-size:11px;line-height:1.6}
+		.collector-profile{margin:18px 0;padding:16px;border:1px solid var(--line)}
+		.collector-profile .field{margin-bottom:12px}
+		.collector-consent{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:var(--ink);font-size:11px;line-height:1.5}
+		.collector-consent input{margin-top:2px}
+		.collector-search{display:flex;gap:8px;margin:22px 0 12px}
+		.collector-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:3px;padding:11px;font:inherit;font-size:12px}
+		.collector-results{display:grid;gap:9px}
+		.collector-card{padding:14px;background:white;border:1px solid var(--line)}
+		.collector-card h3{margin:0 0 5px;font:500 17px var(--serif)}
+		.collector-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+		@media(max-width:600px){.collector-panel{padding:16px}.collector-search{flex-direction:column}}
+		.analytics-preference{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:10px}
+		.analytics-preference input{margin:0}
+		.analytics-status{font-size:10px;color:var(--muted)}
+		.owner-list{display:grid;gap:10px}
+		.owner-row{display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:14px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+		.owner-row-art{display:grid;place-items:center;width:52px;height:52px;background:#e6e3d7;font-size:28px}
+		.owner-row-art img{width:100%;height:100%;object-fit:cover}
+		.owner-row h2{margin:0 0 4px;font:500 17px var(--serif)}
+		.owner-row p{margin:0;color:var(--muted);font-size:10px}
+		.owner-row .owner-actions button{min-width:70px}
+		.owner-empty{padding:30px;text-align:center;background:var(--paper);color:var(--muted);font-size:12px}
+		.owner-actions{display:flex;gap:8px}
+		.owner-actions button,.modal-actions button{border:1px solid var(--ink);border-radius:20px;background:var(--paper);padding:8px 12px;font-size:10px;font-weight:700}
+		.owner-actions button:first-child{background:var(--ink);color:white}
+		.owner-button{border:0;background:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+		.bag-line{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+		.bag-line p{margin:0;font-size:12px;line-height:1.6}
+		.bag-quantity{display:flex;align-items:center;gap:9px}
+		.bag-quantity button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:white}
+		.checkout-note{color:var(--muted);font-size:11px;line-height:1.5}
+		.checkout-privacy{margin:0;color:var(--muted);font-size:10px;line-height:1.6}
+		.modal-backdrop{position:fixed;z-index:20;inset:0;display:none;place-items:center;padding:20px;background:#18251e99}
+		.modal-backdrop.show{display:grid}
+		.modal{width:min(460px,100%);max-height:90vh;overflow:auto;border-radius:4px;background:var(--paper);padding:24px;box-shadow:0 20px 60px #18251e55}
+		.modal h2{font:600 30px var(--serif);margin:0 0 16px}
+		.field{display:grid;gap:6px;margin-bottom:12px}
+		.field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+		.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:3px;background:white;padding:11px;font:inherit;font-size:12px}
+		.field textarea{min-height:70px;resize:vertical}
+		.photo-preview{display:none;width:100%;max-height:220px;object-fit:contain;background:#e6e3d7}
+		.photo-preview.show{display:block}
+		.photo-help{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+		.photo-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+		.photo-controls button{border:1px solid var(--line);border-radius:20px;background:white;padding:8px 11px;font-size:10px}
+		.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+		.modal-actions button.primary{background:var(--ink);color:white}
+		.login-note,.empty-note{color:var(--muted);font-size:11px;line-height:1.6}
+		@media(max-width:850px){
+			header{padding:0 5%}
+			.site-nav{gap:16px}
+			.hero{padding:55px 6%;min-height:510px}
+			.hero-art{height:320px}
+			.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+			.product-image{height:clamp(220px,36vw,280px)}
+			.section{padding:62px 6%}
+			.story{margin:0 6% 60px;padding:42px 6%}
+		}
+		@media(max-width:680px){
+			.announcement{font-size:8px}
+			header{height:65px;padding:0 5%}
+			.site-nav{position:absolute;top:65px;left:0;right:0;display:flex;justify-content:flex-start;gap:20px;overflow-x:auto;padding:10px 5%;background:rgba(244,240,229,.98);border-bottom:1px solid rgba(24,37,30,.1)}
+			.site-nav a{white-space:nowrap}
+			.brand{font-size:26px}
+			.hero{grid-template-columns:1fr;padding:104px 8% 27px;min-height:auto}
+			.hero h1{font-size:58px}
+			.hero-copy p{max-width:340px}
+			.hero-art{height:280px}
+			.record{width:245px}
+			.stamp{width:65px;height:65px;bottom:8px;font-size:8px}
+			.caption{right:5%;bottom:0;font-size:8px}
+			.ticker{font-size:8px;word-spacing:8px}
+			.section{padding:52px 6%}
+			.section-head{align-items:flex-start;gap:13px;flex-direction:column}
+			.grid{gap:11px}
+			.product-image{height:clamp(155px,53vw,240px)}
+			.product-fallback{width:88px;height:88px;font-size:30px}
+			.product-info{flex-direction:column;gap:5px}
+			.product-info h3{font-size:14px}
+			.story{grid-template-columns:1fr;padding:36px 8%;margin:0 6% 52px}
+			.story-symbol{position:absolute;right:9px;bottom:0;font-size:80px;opacity:.5}
+			.newsletter{padding:0 6% 55px}
+			footer{padding:20px 6%}
+			#owner-dashboard{padding:42px 6%!important}
+			.owner-row{grid-template-columns:42px 1fr auto;gap:9px}
+			.owner-row-art{width:42px;height:42px}
+			.owner-row .owner-actions{grid-column:2/-1;justify-self:start}
+		}
+		@media(max-width:420px){
+			.bag{padding:8px 10px}
+			.hero h1{font-size:50px}
+			.hero-copy p{font-size:13px}
+			.record{width:220px}
+			.caption{display:none}
+			.grid{gap:8px}
+			.product-info p{font-size:9px}
+			.filter{padding:8px 10px}
+		}
+		@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<div class="announcement">A little more character for your collection <b>ODDITY</b> Free shipping on orders over ₱75</div>
+	<header><a class="brand" href="#home">oddity<span>.</span></a><nav class="site-nav" aria-label="Main navigation"><a href="#collection" data-filter="all">Shop all</a><a href="#collection" data-filter="vinyl">Vinyl</a><a href="#collection" data-filter="objects">Objects</a><a href="#collectors">Collectors</a><a href="#about">Our story</a></nav><div class="header-actions"><button class="owner-button" id="owner-button" type="button">Owner</button><button class="bag" id="bag-button" aria-label="Shopping bag">Bag <span class="count" id="cart-count">0</span></button></div></header>
+	<div class="owner-bar" id="owner-bar"><span><strong>Local demo manager</strong> — saved in this browser only</span><div class="owner-actions"><button type="button" id="add-product">Add find</button><button type="button" id="export-collection">Export backup</button><button type="button" id="import-collection">Import backup</button><input id="collection-backup-file" type="file" accept=".json,application/json" hidden><button type="button" id="exit-owner">View shop</button></div></div>
+	<main id="main-content">
+		<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">Objects with a past, finds with a future</div><h1>Keep the<br><em>good odd</em><br>things.</h1><p>A thoughtfully gathered collection of vintage treasures, cult classics, and curiosities worth keeping close.</p><a class="cta" href="#collection">Explore the collection <span>↗</span></a></div><div class="hero-art" aria-label="Illustration of a vintage record"><div class="record"></div><div class="caption">Found, loved, ready for you · No. 024</div></div><div class="stamp">Curious<br>by nature<br>Oddity</div></section>
+		<div class="ticker">ODDITY · Good things, found not made &nbsp; · Pre-loved, never ordinary &nbsp; · Collect what you love</div>
+		<section class="section" id="collection"><div class="section-head"><div><div class="eyebrow">The current curiosities</div><h2>Find your next favorite.</h2></div><a class="text-link" href="#products">Shop everything ↗</a></div>
+			<div class="filters" role="tablist" aria-label="Filter products"><button class="filter active" role="tab" aria-selected="true" aria-controls="products" id="tab-all" data-filter="all">All finds</button><button class="filter" role="tab" aria-selected="false" aria-controls="products" id="tab-vinyl" data-filter="vinyl" tabindex="-1">Vinyl & sound</button><button class="filter" role="tab" aria-selected="false" aria-controls="products" id="tab-objects" data-filter="objects" tabindex="-1">Objects</button><button class="filter" role="tab" aria-selected="false" aria-controls="products" id="tab-wearables" data-filter="wearables" tabindex="-1">Wearables</button></div>
+			<div class="grid" id="products" role="tabpanel" aria-labelledby="tab-all">
+			</div>
+		</section>
+		<section class="section" id="collectors" aria-labelledby="collectors-title"><div class="section-head"><div><div class="eyebrow">A curious community</div><h2 id="collectors-title">Find collectors like you.</h2></div></div><div class="collector-panel"><p>Sign in with Google to search profiles shared by collectors who opted in. Search by display-name prefix or exact interest. Only signed-in members can see listings, and account emails are never shown. Community sign-in is separate from the local shop Owner account.</p><div class="collector-auth"><button type="button" id="collector-signin">Sign in with Google</button><button type="button" id="collector-signout" class="secondary" hidden>Sign out</button><span id="collector-account-status" class="collector-status" aria-live="polite"></span></div><form id="collector-profile-form" class="collector-profile" hidden><div class="field"><label for="collector-display-name">Display name</label><input id="collector-display-name" maxlength="60" required></div><div class="field"><label for="collector-interests">Collecting interests</label><input id="collector-interests" maxlength="240" placeholder="e.g. vinyl, ceramics, vintage cameras"></div><label class="collector-consent"><input id="collector-opt-in" type="checkbox"><span>Share my display name and interests with signed-in collector members. My account email will not be shared.</span></label><button type="submit">Save profile</button><p class="collector-status">Leave sharing unchecked to keep your profile private. Unchecking it and saving removes your listing from member search. Don't add email, phone, address, or other private details.</p></form><form id="collector-search-form" class="collector-search"><input id="collector-search" type="search" maxlength="80" placeholder="Search a name or exact interest" aria-label="Search collector names or interests" required><button type="submit">Search collectors</button></form><div id="collector-results" class="collector-results" aria-live="polite">Connecting to Firebase…</div><p class="collector-status" id="collector-setup-note">In Firebase Console, enable Google sign-in, create Firestore, publish firestore.rules in its Rules tab, and add the site’s hosting domain (or localhost during development) to Authorized domains. Firebase web config is public; never put service-account credentials in this page.</p></div></section>
+		<section class="story" id="about"><div><div class="eyebrow">A small shop with a soft spot</div><h2>For the things that make a place feel like yours.</h2><p>We believe the best things have a little history. Every Oddity find is hand-picked, carefully checked, and ready to become part of your story.</p><a class="cta" href="#collection">A little about us <span>↗</span></a></div><div class="story-symbol" aria-hidden="true">Oddity</div></section>
+		<section class="newsletter"><div class="eyebrow">Notes from the odd side</div><h2>Good finds, occasionally.</h2><p>New arrivals, little stories, and first dibs. No clutter.</p><form id="newsletter-form"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">COUNT ME IN ↗</button></form><div class="message" id="form-message" aria-live="polite"></div></section>
+	</main>
+	<section id="owner-dashboard" aria-labelledby="owner-dashboard-title">
+		<div class="owner-heading"><div><div class="eyebrow">Private collection manager</div><h1 id="owner-dashboard-title">Your collection</h1><p>Only manage your finds here. Export a backup to move your collection to another device.</p></div><span class="text-link" id="owner-item-count"></span></div>
+		<div class="owner-profile" aria-labelledby="owner-profile-title"><h2 id="owner-profile-title">Owner profile</h2><p>Account: <strong id="owner-profile-display-name">Oddity Owner</strong> · local demo owner. Profile details are hidden from the shop and shown only in owner mode on this browser.</p><form id="owner-profile-form"><div class="owner-profile-fields"><div class="field"><label for="owner-profile-name">Display name</label><input id="owner-profile-name" name="displayName" maxlength="100" autocomplete="name" required></div><div class="field"><label for="owner-profile-email">Order notification Gmail</label><input id="owner-profile-email" name="orderEmail" type="email" maxlength="254" autocomplete="email" required></div></div><button class="owner-button active" type="submit">Save profile</button></form><p class="profile-status" id="owner-profile-status" aria-live="polite"></p><p class="profile-status">Profile edits are stored in this browser only. This local demo is not secure account authentication. To change the checkout email for all visitors, update DEFAULT_ORDER_EMAIL in this file and republish. The order email is visible to customers as the recipient in Gmail.</p></div>
+		<div class="owner-list" id="owner-products"></div>
+	</section>
+	<footer><a class="footer-brand" href="#home">oddity.</a><span>Curated with care. Collected with joy.</span><span>© 2026 Oddity Finds</span><label class="analytics-preference"><input id="analytics-consent" type="checkbox">Allow Firebase Analytics usage data</label><span id="analytics-status" class="analytics-status" aria-live="polite">Analytics is off unless you opt in.</span></footer>
+	<div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title"><div class="modal"><h2 id="login-title">Local demo access</h2><form id="owner-form"><div class="field"><label for="owner-password">Password</label><input id="owner-password" type="password" minlength="4" required autocomplete="current-password"></div><p class="login-note" id="owner-login-note"></p><p class="login-note">To use another device, create its local owner password, then import a collection backup. Passwords are not included. This demo stores data in this browser; GitHub Pages does not sync accounts or provide secure owner authentication. Connect a backend before using this for a real shop.</p><div class="modal-actions"><button type="button" data-close="login-modal">Cancel</button><button class="primary" type="submit" id="owner-submit">Enter owner mode</button></div></form></div></div>
+	<div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title"><div class="modal"><h2 id="product-modal-title">Edit find</h2><form id="product-form"><input type="hidden" id="product-id"><div class="field"><label for="product-name">Name</label><input id="product-name" required maxlength="100"></div><div class="field"><label for="product-category">Category</label><select id="product-category"><option value="vinyl">Vinyl & sound</option><option value="objects">Objects</option><option value="wearables">Wearables</option></select></div><div class="field"><label for="product-description">Description</label><textarea id="product-description" required maxlength="500"></textarea></div><div class="field"><label for="product-price">Price (₱)</label><input id="product-price" type="number" min="0" step="0.01" required></div><div class="field"><label for="product-tag">Tag</label><input id="product-tag" required maxlength="40"></div><div class="field"><label for="product-condition">Condition</label><select id="product-condition"><option value="">Not specified</option><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>For parts</option></select></div><div class="field"><label for="product-era">Era / origin</label><input id="product-era" maxlength="100" placeholder="e.g. 1970s, Japan"></div><div class="field"><label for="product-dimensions">Dimensions / extra details</label><input id="product-dimensions" maxlength="160" placeholder="e.g. 12 × 8 cm"></div><div class="field"><label for="product-photo">Collectible photo</label><div class="photo-controls"><input id="product-photo" type="file" accept="image/*"><button type="button" id="remove-product-photo">Remove photo</button></div><p class="photo-help">Choose an image from this device (up to 10 MB). Photos are stored in this browser using IndexedDB.</p><img id="product-photo-preview" class="photo-preview" alt="Selected collectible preview"></div><div class="modal-actions"><button type="button" data-close="product-modal">Cancel</button><button class="primary" type="submit">Save find</button></div></form></div></div>
+	<div class="modal-backdrop" id="bag-modal" role="dialog" aria-modal="true" aria-labelledby="bag-title"><div class="modal"><h2 id="bag-title">Your bag</h2><div id="bag-items"></div><p class="checkout-note">Checkout opens a Gmail draft to <span id="order-recipient">arjayegoc@gmail.com</span>. Review and send the draft to place your order request; payment is arranged with the owner.</p><div class="modal-actions"><button type="button" id="clear-bag">Clear bag</button><button type="button" id="checkout-button" class="primary">Checkout</button><button type="button" data-close="bag-modal">Continue shopping</button></div></div></div>
+	<div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div class="modal"><h2 id="checkout-title">Your details</h2><form id="checkout-form"><div class="field"><label for="order-name">Full name</label><input id="order-name" name="name" autocomplete="name" maxlength="120" required></div><div class="field"><label for="order-email">Email address</label><input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required></div><div class="field"><label for="order-phone">Phone number</label><input id="order-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div><div class="field"><label for="order-address">Delivery address</label><textarea id="order-address" name="address" autocomplete="street-address" maxlength="500" required></textarea></div><div class="field"><label for="order-notes">Order notes (optional)</label><textarea id="order-notes" name="notes" maxlength="500"></textarea></div><p class="checkout-privacy">Gmail receives the details to prepare your draft. The order is emailed to the owner only after you press Send. Do not enter payment card details.</p><div class="modal-actions"><button type="button" data-close="checkout-modal">Cancel</button><button class="primary" type="submit">Continue to Gmail ↗</button></div></form></div></div>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+	<script type="module">
+		import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+		import { getAnalytics, isSupported, setAnalyticsCollectionEnabled } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+		import { getAuth, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+		import { collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, query, setDoc, where } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+		try {
+			const firebaseConfig = {
+				apiKey: "AIzaSyCToOK7saLVqNOw9ctJuAkhbotqZs2TgmA",
+				authDomain: "digital-showroom-838e2.firebaseapp.com",
+				projectId: "digital-showroom-838e2",
+				storageBucket: "digital-showroom-838e2.firebasestorage.app",
+				messagingSenderId: "82566908680",
+				appId: "1:82566908680:web:d7e407445a4da15abbbabd",
+				measurementId: "G-MLFYEFD239"
+			};
+			const app = initializeApp(firebaseConfig);
+			window.oddityFirebase = {
+				app,
+				auth: getAuth(app),
+				db: getFirestore(app),
+				GoogleAuthProvider,
+				getRedirectResult,
+				onAuthStateChanged,
+				signInWithPopup,
+				signInWithRedirect,
+				signOut,
+				collection,
+				deleteDoc,
+				doc,
+				getDoc,
+				getDocs,
+				limit,
+				query,
+				setDoc,
+				where,
+				getAnalytics,
+				isAnalyticsSupported: isSupported,
+				setAnalyticsCollectionEnabled
+			};
+			window.dispatchEvent(new Event('oddity-firebase-ready'));
+		} catch (error) {
+			console.error('Firebase initialization failed.', error);
+			window.dispatchEvent(new CustomEvent('oddity-firebase-error', {detail:error.message}));
+		}
+	</script>
+	<script>
+		const STORAGE_KEY='oddity-products-v1';
+		const OWNER_KEY='oddity-owner-password-v1';
+		const OWNER_SESSION_KEY='oddity-owner-session-v1';
+		const CART_KEY='oddity-cart-v1';
+		const OWNER_PROFILE_NAME_KEY='oddity-owner-profile-name-v1';
+		const ORDER_EMAIL_KEY='oddity-order-email-v1';
+		const DEFAULT_ORDER_EMAIL='arjayegoc@gmail.com';
+		const MEDIA_DB_NAME='oddity-media-v1';
+		const MAX_PHOTO_BYTES=10*1024*1024;
+		const BACKUP_FORMAT='oddity-collection';
+		const BACKUP_VERSION=1;
+		const getOrderEmail=()=>localStorage.getItem(ORDER_EMAIL_KEY)||DEFAULT_ORDER_EMAIL;
+		const ANALYTICS_CONSENT_KEY='oddity-analytics-consent-v1';
+		let collectorFirebase=null,collectorAuth=null,collectorDb=null,collectorUser=null,analyticsInstance=null;
+		const photoUrls=new Map();
+		let mediaDatabase;
+		const openMediaDatabase=()=>{
+			if(!mediaDatabase)mediaDatabase=new Promise((resolve,reject)=>{
+				if(!('indexedDB' in window)){reject(new Error('This browser does not support photo storage.'));return}
+				const request=indexedDB.open(MEDIA_DB_NAME,1);
+				request.onupgradeneeded=()=>request.result.createObjectStore('photos');
+				request.onsuccess=()=>resolve(request.result);
+				request.onerror=()=>reject(request.error||new Error('Could not open photo storage.'));
+			});
+			return mediaDatabase;
+		};
+		const seedProducts=[
+			{id:'1',name:'Sunday Sounds LP',category:'vinyl',description:'Vintage vinyl · Very good',price:28,tag:'Staff pick'},
+			{id:'2',name:'Little Earth Vase',category:'objects',description:'Hand-thrown ceramic · 1970s',price:46,tag:'One of a kind'},
+			{id:'3',name:'Daydream Shades',category:'wearables',description:'Retro frames · Deadstock',price:34,tag:'Rare find'},
+			{id:'4',name:'Pocket Memory Camera',category:'objects',description:'35mm film · Tested & ready',price:62,tag:'Back in stock'}
+		];
+		let products=[];
+		try{
+			const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+			products=Array.isArray(saved)&&saved.length?saved:Array.isArray(saved)?saved:seedProducts;
+		}catch(error){products=seedProducts}
+		let cart={},toastTimer;
+		try{
+			const savedCart=JSON.parse(localStorage.getItem(CART_KEY));
+			cart=savedCart&&typeof savedCart==='object'&&!Array.isArray(savedCart)?savedCart:{};
+		}catch(error){cart={}}
+		const toast=document.getElementById('toast');
+		const bagCount=document.getElementById('cart-count');
+		const showToast=message=>{toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)};
+		const photoRequest=(mode,key,value)=>{
+			return openMediaDatabase().then(database=>new Promise((resolve,reject)=>{
+				const transaction=database.transaction('photos',mode);
+				const store=transaction.objectStore('photos');
+				const request=mode==='readonly'?store.get(key):value===undefined?store.delete(key):store.put(value,key);
+				let result;
+				if(mode==='readonly')request.onsuccess=()=>{result=request.result};
+				request.onerror=()=>reject(request.error||new Error('Could not access photo storage.'));
+				transaction.oncomplete=()=>resolve(result);
+				transaction.onerror=()=>reject(transaction.error||new Error('Photo storage failed.'));
+				transaction.onabort=()=>reject(transaction.error||new Error('Photo storage was interrupted.'));
+			}));
+		};
+		const loadProductPhotos=container=>{
+			container.querySelectorAll('[data-photo-id]').forEach(async image=>{
+				try{
+					const key=image.dataset.photoId;
+					if(!key)return;
+					let url=photoUrls.get(key);
+					if(!url){
+						const blob=await photoRequest('readonly',key);
+						if(!blob)return;
+						url=URL.createObjectURL(blob);photoUrls.set(key,url);
+					}
+					if(!image.isConnected)return;
+					image.src=url;image.hidden=false;
+					const fallback=image.parentElement.querySelector('.product-fallback,.owner-fallback');
+					if(fallback)fallback.hidden=true;
+				}catch(error){showToast(error.message||'Could not load a saved photo.')}
+			});
+		};
+		const discardPhoto=async key=>{
+			if(!key)return;
+			await photoRequest('readwrite',key);
+			const url=photoUrls.get(key);
+			if(url){URL.revokeObjectURL(url);photoUrls.delete(key)}
+		};
+		const readBlobAsDataURL=blob=>new Promise((resolve,reject)=>{
+			const reader=new FileReader();
+			reader.onload=()=>resolve(reader.result);
+			reader.onerror=()=>reject(reader.error||new Error('Could not read a collection photo.'));
+			reader.readAsDataURL(blob);
+		});
+		const imageDataToBlob=(data,id)=>{
+			if(typeof id!=='string'||!id||typeof data!=='string')throw new Error('The backup contains an invalid photo.');
+			if(data.length>Math.ceil(MAX_PHOTO_BYTES/3)*4+128)throw new Error('A backup photo is larger than 10 MB.');
+			const match=data.match(/^data:(image\/[a-z0-9.+-]+);base64,([a-z0-9+/]*={0,2})$/i);
+			if(!match)throw new Error('The backup contains an invalid photo.');
+			let binary;
+			try{binary=atob(match[2])}catch(error){throw new Error('The backup contains an invalid photo.')}
+			if(!binary.length||binary.length>MAX_PHOTO_BYTES)throw new Error('The backup contains an empty or oversized photo.');
+			const bytes=new Uint8Array(binary.length);
+			for(let index=0;index<binary.length;index++)bytes[index]=binary.charCodeAt(index);
+			return {id,blob:new Blob([bytes],{type:match[1]})};
+		};
+		const validateBackup=backup=>{
+			if(!backup||backup.format!==BACKUP_FORMAT||backup.version!==BACKUP_VERSION||!Array.isArray(backup.products)||!Array.isArray(backup.photos)){
+				throw new Error('This is not a supported Oddity collection backup.');
+			}
+			const photoIds=new Set(),photos=backup.photos.map(photo=>{
+				if(!photo||photoIds.has(photo.id))throw new Error('The backup contains duplicate or invalid photos.');
+				const parsed=imageDataToBlob(photo.data,photo.id);
+				photoIds.add(parsed.id);
+				return parsed;
+			});
+			const productIds=new Set();
+			const importedProducts=backup.products.map(product=>{
+				if(!product||typeof product.id!=='string'||!product.id||productIds.has(product.id)||
+					typeof product.name!=='string'||!product.name.trim()||product.name.length>100||
+					!['vinyl','objects','wearables'].includes(product.category)||
+					typeof product.description!=='string'||product.description.length>500||
+					!Number.isFinite(product.price)||product.price<0||
+					typeof product.tag!=='string'||!product.tag.trim()||product.tag.length>40||
+					(product.imageId&&!photoIds.has(product.imageId))){
+					throw new Error('The backup contains invalid collection items.');
+				}
+				productIds.add(product.id);
+				return {
+					id:product.id,name:product.name,category:product.category,description:product.description,
+					price:product.price,tag:product.tag,condition:typeof product.condition==='string'?product.condition:'',
+					era:typeof product.era==='string'?product.era:'',dimensions:typeof product.dimensions==='string'?product.dimensions:'',
+					imageId:product.imageId||''
+				};
+			});
+			return {products:importedProducts,photos};
+		};
+		const saveProducts=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(products));
+		const saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
+		const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+		const collectorStatus=document.getElementById('collector-account-status');
+		const collectorResults=document.getElementById('collector-results');
+		const setCollectorResults=message=>{collectorResults.textContent=message};
+		const renderCollectorResults=documents=>{
+			const profiles=documents.map(document=>{
+				const profile=document.data();
+				if(typeof profile.displayName!=='string'||!profile.displayName.trim())return null;
+				const interests=Array.isArray(profile.interests)?profile.interests.filter(value=>typeof value==='string').slice(0,10):[];
+				return {displayName:profile.displayName,interests};
+			}).filter(Boolean);
+			if(!profiles.length){setCollectorResults('No opted-in profiles match. Try a name prefix or exact interest.');return}
+			collectorResults.innerHTML=profiles.map(profile=>'<article class="collector-card"><h3>'+escapeHTML(profile.displayName)+'</h3><p>'+escapeHTML(profile.interests.join(' · ')||'No interests listed')+'</p></article>').join('');
+		};
+		const searchCollectors=async term=>{
+			const normalized=term.trim().toLocaleLowerCase();
+			if(!collectorDb){setCollectorResults('The directory is not configured yet.');return}
+			if(!collectorUser){setCollectorResults('Sign in with Google before searching collector profiles.');return}
+			if(normalized.length<2){setCollectorResults('Enter at least two characters to search.');return}
+			setCollectorResults('Searching opted-in profiles…');
+			try{
+				const profiles=collectorFirebase.collection(collectorDb,'publicProfiles');
+				const [nameMatches,interestMatches]=await Promise.all([
+					collectorFirebase.getDocs(collectorFirebase.query(profiles,collectorFirebase.where('searchName','>=',normalized),collectorFirebase.where('searchName','<=',normalized+'\uf8ff'),collectorFirebase.limit(20))),
+					collectorFirebase.getDocs(collectorFirebase.query(profiles,collectorFirebase.where('interests','array-contains',normalized),collectorFirebase.limit(20)))
+				]);
+				const matches=new Map();
+				nameMatches.forEach(document=>matches.set(document.id,document));
+				interestMatches.forEach(document=>matches.set(document.id,document));
+				renderCollectorResults([...matches.values()]);
+			}catch(error){
+				const denied=error.code==='permission-denied';
+				setCollectorResults(denied?'Firestore denied this search. Publish firestore.rules and confirm you are signed in.':'Could not search the directory. Check Firebase setup and Firestore rules.');
+				showToast(denied?'Search access was denied. Check the Firestore Rules tab.':error.message||'Could not search collector profiles.');
+			}
+		};
+		const collectorSearchForm=document.getElementById('collector-search-form');
+		collectorSearchForm.addEventListener('submit',event=>{
+			event.preventDefault();
+			searchCollectors(document.getElementById('collector-search').value);
+		});
+		const collectorProfileForm=document.getElementById('collector-profile-form');
+		const loadCollectorProfile=async user=>{
+			try{
+				const snapshot=await collectorFirebase.getDoc(collectorFirebase.doc(collectorDb,'publicProfiles',user.uid));
+				const profile=snapshot.exists?snapshot.data():{};
+				document.getElementById('collector-display-name').value=typeof profile.displayName==='string'?profile.displayName:user.displayName||'';
+				document.getElementById('collector-interests').value=Array.isArray(profile.interests)?profile.interests.filter(value=>typeof value==='string').join(', '):'';
+				document.getElementById('collector-opt-in').checked=snapshot.exists;
+				collectorStatus.textContent='Signed in. Your account email is private and is not included in your public profile.';
+			}catch(error){
+				collectorStatus.textContent='Could not load your profile. Check Firestore rules.';
+				showToast(error.message||'Could not load your collector profile.');
+			}
+		};
+		collectorProfileForm.addEventListener('submit',async event=>{
+			event.preventDefault();
+			if(!collectorUser||!collectorDb){showToast('Sign in before saving a collector profile.');return}
+			const displayName=document.getElementById('collector-display-name').value.trim();
+			const interests=[...new Set(document.getElementById('collector-interests').value.split(',').map(value=>value.trim().toLocaleLowerCase()).filter(Boolean))];
+			const isDiscoverable=document.getElementById('collector-opt-in').checked;
+			if(!displayName||displayName.length>60){showToast('Enter a display name up to 60 characters.');return}
+			if(interests.length>10||interests.some(value=>value.length>40)){showToast('Enter up to 10 interests, each no longer than 40 characters.');return}
+			if(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(displayName)||interests.some(value=>/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value))){showToast('Do not include email addresses in a public profile.');return}
+			if(isDiscoverable&&!interests.length){showToast('Add at least one interest before making your profile discoverable.');return}
+			try{
+				const profile=collectorFirebase.doc(collectorDb,'publicProfiles',collectorUser.uid);
+				if(isDiscoverable){
+					await collectorFirebase.setDoc(profile,{displayName,searchName:displayName.toLocaleLowerCase(),interests});
+					collectorStatus.textContent='Your profile is shared with signed-in collectors using your display name and interests only.';
+					setCollectorResults('Profile saved. Run a new search to refresh directory results.');
+					showToast('Your public collector profile was saved.');
+				}else{
+					await collectorFirebase.deleteDoc(profile);
+					collectorStatus.textContent='Your listing was removed. Your account email was never shared.';
+					setCollectorResults('Your profile is private. Run a new search to refresh directory results.');
+					showToast('Your collector profile is private.');
+				}
+			}catch(error){
+				showToast(error.message||'Could not save your collector profile. Check Firestore rules.');
+			}
+		});
+		const googleSignInError=error=>{
+			if(error.code==='auth/unauthorized-domain')return 'This site is not authorized in Firebase. Add its hostname under Authentication → Settings → Authorized domains.';
+			if(error.code==='auth/operation-not-allowed')return 'Google sign-in is disabled. Enable Google under Firebase Authentication → Sign-in method.';
+			if(error.code==='auth/popup-blocked'||error.code==='auth/operation-not-supported-in-this-environment')return 'Google sign-in could not open a popup or redirect. Use the site over HTTPS (or localhost) and allow redirects for this site.';
+			if(error.code==='auth/permission-denied-on-the-service'||error.code==='auth/requests-to-this-api-identitytoolkit-googleapis-com-are-blocked')return 'Firebase Authentication returned HTTP 403. In Google Cloud Console for project digital-showroom-838e2, check that Identity Toolkit API is enabled and allowed by this web API key’s restrictions. If the key uses HTTP referrer restrictions, allow localhost:8765 and your production site.';
+			if(error.code==='auth/popup-closed-by-user')return 'Google sign-in was cancelled.';
+			if(error.code==='auth/cancelled-popup-request')return 'Another Google sign-in request is already in progress. Please wait and try again.';
+			if(error.code==='auth/network-request-failed')return 'Google sign-in could not reach Firebase. Check your internet connection and try again.';
+			if(error.code==='auth/invalid-api-key')return 'Google sign-in is misconfigured. Check the Firebase web API key.';
+			return error.message||'Could not sign in with Google.';
+		};
+		const showGoogleSignInError=error=>{
+			const message=googleSignInError(error);
+			collectorStatus.textContent=message;
+			showToast(message);
+		};
+		document.getElementById('collector-signin').addEventListener('click',async()=>{
+			if(!collectorAuth){
+				const message='Firebase sign-in is unavailable. Check your connection and Firebase setup.';
+				collectorStatus.textContent=message;showToast(message);return;
+			}
+			if(window.location.protocol==='file:'){
+				const message='Google sign-in cannot run from a file. Open this page through localhost or its HTTPS website, then authorize that hostname in Firebase.';
+				collectorStatus.textContent=message;showToast(message);return;
+			}
+			const provider=new collectorFirebase.GoogleAuthProvider();
+			provider.setCustomParameters({prompt:'select_account'});
+			try{await collectorFirebase.signInWithPopup(collectorAuth,provider)}
+			catch(error){
+				if(error.code==='auth/popup-blocked'||error.code==='auth/operation-not-supported-in-this-environment'){
+					try{await collectorFirebase.signInWithRedirect(collectorAuth,provider)}
+					catch(redirectError){showGoogleSignInError(redirectError)}
+					return;
+				}
+				showGoogleSignInError(error);
+			}
+		});
+		document.getElementById('collector-signout').addEventListener('click',async()=>{
+			if(!collectorAuth)return;
+			try{await collectorFirebase.signOut(collectorAuth)}
+			catch(error){showToast(error.message||'Could not sign out.')}
+		});
+		const initializeCollectorDirectory=()=>{
+			const setupNote=document.getElementById('collector-setup-note');
+			collectorFirebase=window.oddityFirebase;
+			if(!collectorFirebase){
+				setupNote.textContent='Firebase could not load. Check your internet connection and reload.';
+				collectorStatus.textContent='Account sign-in is unavailable.';
+				setCollectorResults('The collector directory is unavailable.');
+				return;
+			}
+			try{
+				collectorAuth=collectorFirebase.auth;
+				collectorDb=collectorFirebase.db;
+				setupNote.textContent='Only signed-in members can search. Opted-in display names and interests are shared; account emails are never stored in the directory.';
+				collectorStatus.textContent='Sign in to search member profiles or create your own.';
+				setCollectorResults('Search by a display-name prefix or an exact interest.');
+				collectorFirebase.onAuthStateChanged(collectorAuth,user=>{
+					collectorUser=user||null;
+					document.getElementById('collector-signin').hidden=Boolean(user);
+					document.getElementById('collector-signout').hidden=!user;
+					collectorProfileForm.hidden=!user;
+					if(user)loadCollectorProfile(user);
+					else collectorStatus.textContent='Sign in with Google to search profiles or opt in and share your interests.';
+				},error=>{collectorStatus.textContent='Could not check sign-in status.';showToast(error.message)});
+				collectorFirebase.getRedirectResult(collectorAuth).catch(error=>{
+					showGoogleSignInError(error);
+				});
+			}catch(error){
+				setupNote.textContent='Firebase could not initialize. Check the Firebase web app configuration.';
+				collectorStatus.textContent='Account sign-in is unavailable.';
+				setCollectorResults('The collector directory could not start.');
+				showToast(error.message||'Could not initialize Firebase.');
+			}
+		};
+		const analyticsConsent=document.getElementById('analytics-consent');
+		const analyticsStatus=document.getElementById('analytics-status');
+		analyticsConsent.checked=localStorage.getItem(ANALYTICS_CONSENT_KEY)==='granted';
+		const setAnalyticsConsent=async enabled=>{
+			try{
+				localStorage.setItem(ANALYTICS_CONSENT_KEY,enabled?'granted':'denied');
+				if(!collectorFirebase){
+					analyticsStatus.textContent=enabled?'Preference saved; Firebase is still loading.':'Firebase Analytics is off.';
+					return;
+				}
+				if(!enabled){
+					if(analyticsInstance)collectorFirebase.setAnalyticsCollectionEnabled(analyticsInstance,false);
+					analyticsStatus.textContent='Firebase Analytics is off.';
+					return;
+				}
+				if(!await collectorFirebase.isAnalyticsSupported()){
+					analyticsStatus.textContent='Firebase Analytics is not supported in this browser.';
+					return;
+				}
+				analyticsInstance=collectorFirebase.getAnalytics(collectorFirebase.app);
+				collectorFirebase.setAnalyticsCollectionEnabled(analyticsInstance,true);
+				analyticsStatus.textContent='Firebase Analytics is enabled in this browser.';
+			}catch(error){
+				analyticsConsent.checked=false;
+				try{localStorage.setItem(ANALYTICS_CONSENT_KEY,'denied')}catch(storageError){console.error(storageError)}
+				analyticsStatus.textContent='Could not update the analytics preference.';
+				showToast(error.message||'Could not update the analytics preference.');
+			}
+		};
+		analyticsConsent.addEventListener('change',()=>setAnalyticsConsent(analyticsConsent.checked));
+		const formatPeso=value=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0);
+		const fallbackLabel=name=>{
+			const words=String(name).trim().split(/\s+/).filter(Boolean);
+			return words.length>1?words.slice(0,2).map(word=>word[0]).join('').toUpperCase():String(words[0]||'Oddity').slice(0,2).toUpperCase();
+		};
+		const renderProducts=()=>{
+			const grid=document.getElementById('products');
+			if(!products.length){grid.innerHTML='<p class="empty-note">No finds in the collection yet.</p>';renderOwnerProducts();return}
+			grid.innerHTML=products.map(product=>`
+				<article class="product" data-category="${escapeHTML(product.category)}">
+					<div class="product-image"><img class="product-photo" data-photo-id="${escapeHTML(product.imageId||'')}" alt="${escapeHTML(product.name)}" hidden><span class="tag">${escapeHTML(product.tag)}</span><span class="product-fallback" role="img" aria-label="${escapeHTML(product.name)}">${escapeHTML(fallbackLabel(product.name))}</span>
+						<button class="add" aria-label="Add ${escapeHTML(product.name)} to bag" data-id="${escapeHTML(product.id)}">+</button>
+					</div>
+					<div class="product-info"><div><h3>${escapeHTML(product.name)}</h3><p>${escapeHTML([product.description,product.condition,product.era,product.dimensions].filter(Boolean).join(' · '))}</p></div><span class="price">${formatPeso(product.price)}</span></div>
+				</article>`).join('');
+			loadProductPhotos(grid);
+			document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{
+				const product=products.find(item=>item.id===button.dataset.id);
+				if(!product)return;
+				cart[product.id]=(cart[product.id]||0)+1;updateBag();showToast(product.name+' added to your bag');
+			}));
+			renderOwnerProducts();
+			applyFilter(document.querySelector('.filter.active')?.dataset.filter||'all');
+		};
+		const renderOwnerProducts=()=>{
+			const list=document.getElementById('owner-products');
+			document.getElementById('owner-item-count').textContent=products.length+' '+(products.length===1?'item':'items');
+			if(!products.length){list.innerHTML='<div class="owner-empty">Your collection is empty. Add your first find to get started.</div>';return}
+			list.innerHTML=products.map(product=>`
+				<article class="owner-row">
+					<span class="owner-row-art"><img data-photo-id="${escapeHTML(product.imageId||'')}" alt="" hidden><span class="owner-fallback">${escapeHTML(fallbackLabel(product.name))}</span></span>
+					<div><h2>${escapeHTML(product.name)}</h2><p>${escapeHTML([product.category,formatPeso(product.price),product.description,product.condition,product.era,product.dimensions].filter(Boolean).join(' · '))}</p></div>
+					<div class="owner-actions"><button type="button" data-owner-edit="${escapeHTML(product.id)}">Edit</button></div>
+					<div class="owner-actions"><button type="button" data-owner-delete="${escapeHTML(product.id)}">Delete</button></div>
+				</article>`).join('');
+			list.querySelectorAll('[data-owner-edit]').forEach(button=>button.addEventListener('click',()=>openProductEditor(button.dataset.ownerEdit)));
+			loadProductPhotos(list);
+			list.querySelectorAll('[data-owner-delete]').forEach(button=>button.addEventListener('click',async()=>{
+				const product=products.find(item=>item.id===button.dataset.ownerDelete);
+				if(product&&confirm('Remove "'+product.name+'" from your collection?')){
+					const previous=products;
+					products=products.filter(item=>item.id!==product.id);delete cart[product.id];
+					try{saveProducts()}catch(error){products=previous;showToast(error.message||'Could not remove this find.');return}
+					updateBag();renderProducts();
+					try{await discardPhoto(product.imageId);showToast('Find removed.')}
+					catch(error){showToast('Find removed, but its photo could not be cleared.')}
+				}
+			}));
+		};
+		const updateBag=()=>{
+			const quantity=Object.values(cart).reduce((sum,value)=>sum+value,0);
+			bagCount.textContent=quantity;
+			saveCart();
+			const entries=Object.entries(cart).filter(([,count])=>count>0);
+			const bagItems=document.getElementById('bag-items');
+			if(!entries.length){bagItems.innerHTML='<p class="empty-note">Your bag is empty.</p>';return}
+			let total=0;
+			bagItems.innerHTML=entries.map(([id,count])=>{
+				const product=products.find(item=>item.id===id);
+				if(!product)return '';
+				total+=Number(product.price)*count;
+				return '<div class="bag-line"><p><strong>'+escapeHTML(product.name)+'</strong><br>'+formatPeso(product.price)+' each</p><div class="bag-quantity"><button type="button" data-cart-change="-1" data-id="'+escapeHTML(id)+'" aria-label="Remove one '+escapeHTML(product.name)+'">−</button><span>'+count+'</span><button type="button" data-cart-change="1" data-id="'+escapeHTML(id)+'" aria-label="Add one '+escapeHTML(product.name)+'">+</button></div></div>';
+			}).join('')+'<p><strong>Total: '+formatPeso(total)+'</strong></p>';
+		};
+		const applyFilter=filter=>{
+			const selected=document.querySelector(`.filter[data-filter="${filter}"]`)||document.querySelector('.filter[data-filter="all"]');
+			document.querySelectorAll('.filter').forEach(button=>{
+				const active=button===selected;
+				button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
+			});
+			document.getElementById('products').setAttribute('aria-labelledby',selected.id);
+			document.querySelectorAll('.product').forEach(product=>product.hidden=filter!=='all'&&product.dataset.category!==filter);
+		};
+		const openModal=id=>document.getElementById(id).classList.add('show');
+		const closeModal=id=>document.getElementById(id).classList.remove('show');
+		document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
+		document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',event=>{if(event.target===backdrop)backdrop.classList.remove('show')}));
+		document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(modal=>modal.classList.remove('show'))});
+		document.querySelectorAll('.filter').forEach((button,index,buttons)=>{
+			button.addEventListener('click',()=>applyFilter(button.dataset.filter));
+			button.addEventListener('keydown',event=>{
+				if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+				event.preventDefault();let next=index;
+				if(event.key==='ArrowLeft')next=(index-1+buttons.length)%buttons.length;
+				if(event.key==='ArrowRight')next=(index+1)%buttons.length;
+				if(event.key==='Home')next=0;if(event.key==='End')next=buttons.length-1;
+				buttons[next].focus();applyFilter(buttons[next].dataset.filter);
+			});
+		});
+		document.querySelectorAll('.site-nav [data-filter]').forEach(link=>link.addEventListener('click',()=>applyFilter(link.dataset.filter)));
+		document.getElementById('newsletter-form').addEventListener('submit',event=>{event.preventDefault();document.getElementById('form-message').textContent='You’re on the list. Keep an eye on your inbox!';event.target.reset()});
+		document.getElementById('bag-button').addEventListener('click',()=>openModal('bag-modal'));
+		document.getElementById('clear-bag').addEventListener('click',()=>{cart={};updateBag();showToast('Your bag is empty.')});
+		document.getElementById('bag-items').addEventListener('click',event=>{
+			const button=event.target.closest('[data-cart-change]');
+			if(!button)return;
+			const id=button.dataset.id;
+			cart[id]=(cart[id]||0)+Number(button.dataset.cartChange);
+			if(cart[id]<=0)delete cart[id];
+			updateBag();
+		});
+		document.getElementById('checkout-button').addEventListener('click',()=>{
+			const hasItems=Object.entries(cart).some(([id,count])=>products.some(product=>product.id===id)&&Number(count)>0);
+			if(!hasItems){showToast('Your bag is empty.');return}
+			closeModal('bag-modal');openModal('checkout-modal');
+		});
+		document.getElementById('checkout-form').addEventListener('submit',event=>{
+			event.preventDefault();
+			const form=event.currentTarget;
+			if(!form.reportValidity())return;
+			const items=Object.entries(cart).filter(([,count])=>Number(count)>0).map(([id,count])=>{
+				const product=products.find(item=>item.id===id);
+				return product?{product,count:Number(count)}:null;
+			}).filter(Boolean);
+			if(!items.length){closeModal('checkout-modal');showToast('Your bag is empty.');return}
+			const total=items.reduce((sum,item)=>sum+Number(item.product.price)*item.count,0);
+			const values=new FormData(form);
+			const body=[
+				'New Oddity order request',
+				'',
+				'Items:',
+				...items.map(item=>item.count+' × '+item.product.name+' — '+formatPeso(Number(item.product.price)*item.count)),
+				'',
+				'Total: '+formatPeso(total),
+				'',
+				'Customer details:',
+				'Name: '+values.get('name'),
+				'Email: '+values.get('email'),
+				'Phone: '+values.get('phone'),
+				'Delivery address: '+values.get('address'),
+				'Order notes: '+(values.get('notes')||'None')
+			].join('\n');
+			const params=new URLSearchParams({view:'cm',fs:'1',to:getOrderEmail(),su:'Oddity order request',body});
+			const link=document.createElement('a');
+			link.href='https://mail.google.com/mail/?'+params.toString();
+			link.target='_blank';link.rel='noopener noreferrer';
+			document.body.appendChild(link);link.click();link.remove();
+			closeModal('checkout-modal');
+			showToast('Gmail draft opened. Review and press Send to place your request.');
+		});
+		async function passwordHash(password){
+			if(window.crypto?.subtle){
+				const bytes=new TextEncoder().encode(password);
+				const digest=await crypto.subtle.digest('SHA-256',bytes);
+				return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+			}
+
+			let hash=2166136261;
+			for(const char of password){
+				hash^=char.codePointAt(0);
+				hash=Math.imul(hash,16777619);
+			}
+			return 'local:'+((hash>>>0).toString(16).padStart(8,'0'));
+		}
+		document.getElementById('owner-button').addEventListener('click',()=>{
+			if(document.body.classList.contains('owner-mode')){exitOwnerMode();return}
+			const existing=localStorage.getItem(OWNER_KEY);
+			document.getElementById('owner-login-note').textContent=existing?'Enter your owner password.':'Create a password for this local demo on the owner’s browser.';
+			document.getElementById('owner-submit').textContent=existing?'Enter owner mode':'Create owner access';
+			document.getElementById('owner-password').value='';openModal('login-modal');
+			document.getElementById('owner-password').focus();
+		});
+		document.getElementById('owner-form').addEventListener('submit',async event=>{
+			event.preventDefault();
+			try{
+				const password=document.getElementById('owner-password').value;
+				const hash=await passwordHash(password);
+				const existing=localStorage.getItem(OWNER_KEY);
+				if(!existing)localStorage.setItem(OWNER_KEY,hash);
+				else if(existing!==hash){showToast('Incorrect owner password.');return}
+				closeModal('login-modal');document.body.classList.add('owner-mode');
+				document.getElementById('owner-bar').classList.add('show');document.getElementById('owner-button').classList.add('active');document.getElementById('owner-button').textContent='View shop';
+				sessionStorage.setItem(OWNER_SESSION_KEY,'active');
+				renderOwnerProfile();renderOwnerProducts();showToast('Owner collection opened.');
+			}catch(error){showToast(error.message)}
+		});
+		const exitOwnerMode=()=>{
+			document.body.classList.remove('owner-mode');document.getElementById('owner-bar').classList.remove('show');
+			document.getElementById('owner-button').classList.remove('active');document.getElementById('owner-button').textContent='Owner';
+			sessionStorage.removeItem(OWNER_SESSION_KEY);
+			showToast('Public shop view opened.');
+		};
+		const renderOwnerProfile=()=>{
+			const name=localStorage.getItem(OWNER_PROFILE_NAME_KEY)||'Oddity Owner';
+			document.getElementById('owner-profile-name').value=name;
+			document.getElementById('owner-profile-display-name').textContent=name;
+			document.getElementById('owner-profile-email').value=getOrderEmail();
+			document.getElementById('owner-profile-status').textContent=(localStorage.getItem(OWNER_KEY)?'Owner password is set':'Owner password is not set')+' on this browser. Collection and profile data are stored locally; they are not synced to other devices.';
+			document.getElementById('order-recipient').textContent=getOrderEmail();
+		};
+		document.getElementById('owner-profile-form').addEventListener('submit',event=>{
+			event.preventDefault();
+			const name=document.getElementById('owner-profile-name').value.trim();
+			const email=document.getElementById('owner-profile-email').value.trim();
+			if(!name||!email){showToast('Enter a display name and valid order email.');return}
+			try{
+				localStorage.setItem(OWNER_PROFILE_NAME_KEY,name);
+				localStorage.setItem(ORDER_EMAIL_KEY,email);
+				renderOwnerProfile();
+				showToast('Owner profile saved in this browser.');
+			}catch(error){showToast(error.message||'Could not save the owner profile.')}
+		});
+		document.getElementById('exit-owner').addEventListener('click',exitOwnerMode);
+		document.getElementById('export-collection').addEventListener('click',async()=>{
+			try{
+				const photoIds=[...new Set(products.map(product=>product.imageId).filter(Boolean))];
+				const photos=await Promise.all(photoIds.map(async id=>{
+					const blob=await photoRequest('readonly',id);
+					if(!blob)throw new Error('A collection photo is missing. Backup was not created.');
+					return {id,data:await readBlobAsDataURL(blob)};
+				}));
+				const backup={format:BACKUP_FORMAT,version:BACKUP_VERSION,products,photos};
+				const url=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
+				const link=document.createElement('a');
+				link.href=url;link.download='oddity-collection-backup.json';link.click();
+				setTimeout(()=>URL.revokeObjectURL(url),1000);
+				showToast('Collection backup downloaded.');
+			}catch(error){showToast(error.message||'Could not export the collection backup.')}
+		});
+		const backupFile=document.getElementById('collection-backup-file');
+		document.getElementById('import-collection').addEventListener('click',()=>backupFile.click());
+		backupFile.addEventListener('change',async()=>{
+			const file=backupFile.files[0];
+			if(!file)return;
+			try{
+				const parsed=validateBackup(JSON.parse(await file.text()));
+				if(!confirm('Import this backup and replace the collection currently saved on this device?'))return;
+				const imageIds=new Map();
+				parsed.photos.forEach((photo,index)=>{
+					const suffix=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+index+'-'+Math.random().toString(36).slice(2);
+					imageIds.set(photo.id,'import-'+suffix);
+				});
+				const importedProducts=parsed.products.map(product=>({...product,imageId:product.imageId?imageIds.get(product.imageId):''}));
+				const previous=products;
+				const previousPhotoIds=[...new Set(previous.map(product=>product.imageId).filter(Boolean))];
+				const stagedPhotoIds=[];
+				try{
+					for(const photo of parsed.photos){
+						const newId=imageIds.get(photo.id);
+						await photoRequest('readwrite',newId,photo.blob);
+						stagedPhotoIds.push(newId);
+					}
+					products=importedProducts;
+					try{saveProducts()}catch(error){products=previous;throw error}
+				}catch(error){
+					for(const id of stagedPhotoIds){
+						try{await discardPhoto(id)}catch(cleanupError){console.error(cleanupError)}
+					}
+					throw error;
+				}
+				renderProducts();
+				let cleanupFailed=false;
+				for(const id of previousPhotoIds){
+					try{await discardPhoto(id)}catch(error){cleanupFailed=true;console.error(error)}
+				}
+				showToast('Collection backup imported.'+(cleanupFailed?' Some replaced photos could not be cleared.':''));
+			}catch(error){showToast(error.message||'Could not import the collection backup.')}
+			finally{backupFile.value=''}
+		});
+		let pendingRemovePhoto=false,previewObjectUrl='';
+		const productPhotoInput=document.getElementById('product-photo');
+		const productPhotoPreview=document.getElementById('product-photo-preview');
+		const showProductPhoto=url=>{
+			if(previewObjectUrl){URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=''}
+			if(url)productPhotoPreview.src=url;
+			else productPhotoPreview.removeAttribute('src');
+			productPhotoPreview.classList.toggle('show',Boolean(url));
+		};
+		productPhotoInput.addEventListener('change',()=>{
+			const file=productPhotoInput.files[0];
+			if(!file)return;
+			if(!file.type.startsWith('image/')){productPhotoInput.value='';showToast('Choose a valid image file.');return}
+			if(file.size>MAX_PHOTO_BYTES){productPhotoInput.value='';showToast('Choose an image smaller than 10 MB.');return}
+			pendingRemovePhoto=false;
+			const removeButton=document.getElementById('remove-product-photo');
+			removeButton.textContent='Remove photo';
+			showProductPhoto(URL.createObjectURL(file));
+			previewObjectUrl=productPhotoPreview.src;
+		});
+		document.getElementById('remove-product-photo').addEventListener('click',()=>{
+			productPhotoInput.value='';
+			pendingRemovePhoto=!pendingRemovePhoto;
+			document.getElementById('remove-product-photo').textContent=pendingRemovePhoto?'Undo remove':'Remove photo';
+			if(pendingRemovePhoto)showProductPhoto('');
+			else{
+				const product=products.find(item=>item.id===document.getElementById('product-id').value);
+				if(product&&product.imageId)showStoredPhotoPreview(product.imageId);
+			}
+		});
+		const showStoredPhotoPreview=async key=>{
+			try{
+				let url=photoUrls.get(key);
+				if(!url){
+					const blob=await photoRequest('readonly',key);
+					if(!blob)return;
+					url=URL.createObjectURL(blob);photoUrls.set(key,url);
+				}
+				const product=products.find(item=>item.id===document.getElementById('product-id').value);
+				if(!product||product.imageId!==key||productPhotoInput.files.length||pendingRemovePhoto)return;
+				showProductPhoto(url);
+			}catch(error){showToast(error.message||'Could not load the saved photo.')}
+		};
+		const openProductEditor=id=>{
+			const product=id?products.find(item=>item.id===id):null;
+			document.getElementById('product-modal-title').textContent=product?'Edit find':'Add find';
+			document.getElementById('product-id').value=product?.id||'';
+			document.getElementById('product-name').value=product?.name||'';document.getElementById('product-category').value=product?.category||'objects';
+			document.getElementById('product-description').value=product?.description||'';document.getElementById('product-price').value=product?.price||'';
+			document.getElementById('product-tag').value=product?.tag||'New find';
+			document.getElementById('product-condition').value=product?.condition||'';
+			document.getElementById('product-era').value=product?.era||'';
+			document.getElementById('product-dimensions').value=product?.dimensions||'';
+			productPhotoInput.value='';pendingRemovePhoto=false;
+			document.getElementById('remove-product-photo').textContent='Remove photo';
+			showProductPhoto('');
+			if(product?.imageId)showStoredPhotoPreview(product.imageId);
+			openModal('product-modal');document.getElementById('product-name').focus();
+		};
+		document.getElementById('add-product').addEventListener('click',()=>openProductEditor());
+		document.getElementById('product-form').addEventListener('submit',async event=>{
+			event.preventDefault();
+			const id=document.getElementById('product-id').value;
+			const existing=id?products.find(product=>product.id===id):null;
+			const file=productPhotoInput.files[0];
+			if(file&&(!file.type.startsWith('image/')||file.size>MAX_PHOTO_BYTES)){showToast('Choose an image file smaller than 10 MB.');return}
+			const productId=id||('find-'+(typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()));
+			let newImageId='',oldPhotoCleanupFailed=false;
+			try{
+				if(file){
+					newImageId='photo-'+productId+'-'+Date.now();
+					await photoRequest('readwrite',newImageId,file);
+				}
+				const next={
+					id:productId,
+					name:document.getElementById('product-name').value.trim(),
+					category:document.getElementById('product-category').value,
+					description:document.getElementById('product-description').value.trim(),
+					price:Number(document.getElementById('product-price').value),
+					tag:document.getElementById('product-tag').value.trim(),
+					condition:document.getElementById('product-condition').value,
+					era:document.getElementById('product-era').value.trim(),
+					dimensions:document.getElementById('product-dimensions').value.trim(),
+					imageId:file?newImageId:pendingRemovePhoto?'':existing?.imageId||''
+				};
+				const previous=products;
+				products=id?products.map(product=>product.id===id?next:product):[...products,next];
+				try{saveProducts()}catch(error){products=previous;throw error}
+				if(existing?.imageId&&(file||pendingRemovePhoto)){
+					try{await discardPhoto(existing.imageId)}catch(error){oldPhotoCleanupFailed=true}
+				}
+				closeModal('product-modal');renderProducts();
+				showToast((id?'Find updated.':'New find added.')+(oldPhotoCleanupFailed?' Previous photo could not be cleared.':''));
+			}catch(error){
+				let cleanupFailed=false;
+				if(newImageId)try{await discardPhoto(newImageId)}catch(cleanupError){cleanupFailed=true;console.error(cleanupError)}
+				showToast((error.message||'Could not save this find. Check browser storage and try again.')+(cleanupFailed?' The unused uploaded photo could not be cleared.':''));
+			}
+		});
+		window.addEventListener('storage',event=>{
+			if(event.key===STORAGE_KEY){
+				try{
+					const saved=JSON.parse(event.newValue);
+					products=Array.isArray(saved)?saved:seedProducts;
+					renderProducts();
+				}catch(error){/* Ignore malformed updates from another tab. */}
+			}
+			if(event.key===CART_KEY){
+				try{
+					const saved=JSON.parse(event.newValue);
+					cart=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};
+					updateBag();
+				}catch(error){/* Ignore malformed cart updates from another tab. */}
+			}
+		});
+		if(sessionStorage.getItem(OWNER_SESSION_KEY)==='active'&&localStorage.getItem(OWNER_KEY)){
+			document.body.classList.add('owner-mode');
+			document.getElementById('owner-bar').classList.add('show');
+			document.getElementById('owner-button').classList.add('active');
+			document.getElementById('owner-button').textContent='View shop';
+			renderOwnerProfile();
+		}
+		window.addEventListener('oddity-firebase-ready',()=>{
+			initializeCollectorDirectory();
+			if(analyticsConsent.checked)setAnalyticsConsent(true);
+		},{once:true});
+		window.addEventListener('oddity-firebase-error',event=>{
+			document.getElementById('collector-setup-note').textContent='Firebase initialization failed. Check the web app configuration and try again.';
+			collectorStatus.textContent='Account sign-in is unavailable.';
+			setCollectorResults('The collector directory could not start.');
+			analyticsStatus.textContent='Firebase Analytics is unavailable.';
+			console.error('Firebase initialization failed.',event.detail);
+		},{once:true});
+		if(window.oddityFirebase){
+			initializeCollectorDirectory();
+			if(analyticsConsent.checked)setAnalyticsConsent(true);
+		}else{
+			setTimeout(()=>{
+				if(collectorFirebase)return;
+				document.getElementById('collector-setup-note').textContent='Firebase SDK could not load. Check your internet connection and reload.';
+				collectorStatus.textContent='Account sign-in is unavailable.';
+				setCollectorResults('The collector directory is unavailable.');
+				analyticsStatus.textContent='Firebase Analytics is unavailable.';
+			},8000);
+		}
+		renderProducts();updateBag();
+	</script>
+</body>
+</html>

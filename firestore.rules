@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /publicProfiles/{userId} {
+      function validInterestAt(values, index) {
+        return values.size() <= index
+          || (values[index] is string
+            && values[index].size() > 0
+            && values[index].size() <= 40
+            && !values[index].matches('.*@.*'));
+      }
+
+      function validInterests(values) {
+        return values is list
+          && values.size() > 0
+          && values.size() <= 10
+          && validInterestAt(values, 0)
+          && validInterestAt(values, 1)
+          && validInterestAt(values, 2)
+          && validInterestAt(values, 3)
+          && validInterestAt(values, 4)
+          && validInterestAt(values, 5)
+          && validInterestAt(values, 6)
+          && validInterestAt(values, 7)
+          && validInterestAt(values, 8)
+          && validInterestAt(values, 9);
+      }
+
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['displayName', 'searchName', 'interests'])
+        && request.resource.data.keys().hasAll(['displayName', 'searchName', 'interests'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 60
+        && !request.resource.data.displayName.matches('.*@.*')
+        && request.resource.data.searchName is string
+        && request.resource.data.searchName.size() > 0
+        && request.resource.data.searchName.size() <= 60
+        && !request.resource.data.searchName.matches('.*@.*')
+        && validInterests(request.resource.data.interests);
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
