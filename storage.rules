@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /sharedSites/{shareId}/{mediaVersion}/{fileName} {
+      function isOwner() {
+        return request.auth != null
+          && firestore.get(/databases/(default)/documents/shareOwners/$(request.auth.uid)).data.shareId == shareId
+          && firestore.get(/databases/(default)/documents/sharedSites/$(shareId)).data.ownerKey
+            == firestore.get(/databases/(default)/documents/shareOwners/$(request.auth.uid)).data.ownerKey;
+      }
+
+      function isCurrentPublicMedia() {
+        let site = firestore.get(/databases/(default)/documents/sharedSites/$(shareId));
+        return site.data.public == true
+          && site.data.mediaVersion == mediaVersion;
+      }
+
+      allow read: if isCurrentPublicMedia();
+      allow create, update: if isOwner()
+        && request.resource.size <= 52428800
+        && request.resource.contentType.matches('^(image|video)/.*$');
+      allow delete: if isOwner();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
