@@ -114,6 +114,7 @@
 		html { scroll-behavior: smooth; }
 		body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
 		a { color: inherit; text-decoration: none; }
+		a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 		.skip-link { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 10px 14px; background: var(--ink); color: white; transform: translateY(-150%); }
 		.skip-link:focus { transform: translateY(0); }
 		.announcement { padding: 10px 18px; background: var(--accent-bg); color: var(--accent-text); text-align: center; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
@@ -171,6 +172,20 @@
 		.hero { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; min-height: 490px; padding: 72px 9%; background: radial-gradient(ellipse at 82% 45%,var(--hero-glow),transparent 37%),linear-gradient(115deg,var(--hero-start),var(--hero-mid) 52%,var(--hero-end)); }
 		.hero::before { position: absolute; z-index: 0; inset: -35% -25%; background: radial-gradient(ellipse at 32% 45%,rgba(255,255,255,.62),transparent 28%),radial-gradient(ellipse at 76% 48%,var(--light-glow),transparent 34%); content: ""; pointer-events: none; animation: light-drift 16s ease-in-out infinite alternate; }
 		.hero-copy { position: relative; z-index: 1; animation: rise-in .75s cubic-bezier(.2,.7,.25,1) both; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+		.hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 24px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease,color .2s ease,transform .2s ease; }
+		.hero-cta-primary { background: var(--button-bg); color: var(--button-text); }
+		.hero-cta-secondary { background: transparent; color: var(--ink); }
+		.hero-cta:hover { transform: translateY(-2px); }
+		.hero-cta-primary:hover { background: var(--green); color: white; }
+		.hero-cta-secondary:hover { background: var(--paper); }
+		.hero-visual { position: relative; z-index: 1; display: grid; justify-items: center; gap: 12px; width: 100%; }
+		.intro-video-frame { position: relative; width: min(440px,100%); overflow: hidden; aspect-ratio: 16/9; background: #18251e; box-shadow: 0 20px 44px rgba(24,37,30,.2); }
+		.intro-video-frame[hidden] { display: none; }
+		.intro-video-frame video { width: 100%; height: 100%; object-fit: contain; }
+		.skip-intro-button { position: absolute; z-index: 1; top: 12px; right: 12px; border: 1px solid #ffffff99; border-radius: 22px; padding: 9px 14px; background: #18251edd; color: white; font: 700 10px var(--sans); cursor: pointer; }
+		.skip-intro-button[hidden] { display: none; }
+		.intro-media-controls { width: min(440px,100%); }
 		.eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 		h1 { max-width: 650px; margin: 18px 0; font: 600 clamp(48px,6.6vw,78px)/1 var(--serif); letter-spacing: -3px; }
 		h1 em { color: var(--green); font-weight: 500; }
@@ -186,6 +201,13 @@
 		.offer-art { display: grid; place-items: center; min-height: 150px; margin: -20px -20px 18px; background: linear-gradient(140deg,var(--art-start),var(--art-end)); color: var(--green); font: 500 34px var(--serif); }
 		.offer-card h3,.promo-card h3,.video-card h3,.member-card h3,.connect-card h3 { margin: 0 0 8px; font: 500 20px var(--serif); }
 		.offer-card p,.promo-card p,.video-card p,.member-card p,.connect-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+		.offer-demo { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); align-items: center; gap: 28px; margin-top: 28px; padding: 24px; border: 1px solid var(--line); background: var(--paper); }
+		.offer-demo h3 { margin: 10px 0; font: 600 clamp(24px,3vw,34px)/1.15 var(--serif); }
+		.offer-demo-copy p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+		.offer-demo-frame { position: relative; display: grid; place-items: center; overflow: hidden; min-width: 0; min-height: 280px; aspect-ratio: 16/9; background: var(--soft-surface); color: var(--green); text-align: center; }
+		.offer-demo-frame video { width: 100%; height: 100%; min-height: 280px; max-height: 560px; object-fit: contain; background: #18251e; }
+		.offer-demo-frame .media-placeholder { display: grid; place-items: center; align-content: center; gap: 8px; min-height: 280px; padding: 24px; }
+		.offer-demo-frame small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 		.tag { display: inline-block; margin-bottom: 10px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 		.promo-board { background: var(--lime); }
 		.promo-board .eyebrow { color: var(--promo-eyebrow); }
@@ -253,12 +275,16 @@
 			.section { padding: 56px 6%; }
 			.offer-grid,.promo-grid,.video-grid,.member-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 			.section-head { align-items: flex-start; flex-direction: column; }
+			.offer-demo { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+			.offer-demo-frame { aspect-ratio: auto; }
 		}
 		@media(max-width:500px) {
 			.offer-grid,.promo-grid,.video-grid,.member-grid,.connect-grid { grid-template-columns: 1fr; }
 			.qr-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 			.hero { min-height: auto; }
 			h1 { font-size: 52px; }
+			.offer-demo-frame { min-height: 220px; }
+			.offer-demo-frame video,.offer-demo-frame .media-placeholder { min-height: 220px; }
 		}
 		@media(prefers-reduced-motion:reduce) {
 			html { scroll-behavior: auto; }
@@ -270,15 +296,15 @@
 </head>
 <body>
 	<a class="skip-link" href="#main-content">Skip to main content</a>
-	<div class="announcement"><strong data-editable="announcement-title">Oddity business showcase</strong> · <span data-editable="announcement-message">Replace this bar with your current promotion</span></div>
+	<div class="announcement"><strong data-editable="announcement-title" data-site-mode-label="announcement-title">Oddity business showcase</strong> · <span data-editable="announcement-message">Replace this bar with your current promotion</span></div>
 	<header>
 		<a class="brand" href="#home">oddity<span>.</span></a>
 		<nav aria-label="Main navigation">
-			<a href="#offers">Offers</a>
-			<a href="#promotions">Promotions</a>
-			<a href="#videos">Videos</a>
-			<a href="#members">Members</a>
-			<a href="#connect">Connect</a>
+			<a href="#offers" data-site-mode-label="nav-offers">Offers</a>
+			<a href="#promotions" data-site-mode-label="nav-promotions">Promotions</a>
+			<a href="#videos" data-site-mode-label="nav-videos">Videos</a>
+			<a href="#members" data-site-mode-label="nav-members">Members</a>
+			<a href="#connect" data-site-mode-label="nav-connect">Connect</a>
 		</nav>
 		<div class="theme-control">
 			<label for="theme-select">Theme</label>
@@ -297,6 +323,21 @@
 			</select>
 			<span class="theme-status" id="theme-status" role="status" aria-live="polite"></span>
 		</div>
+		<div class="theme-control">
+			<label for="site-mode-select">Site type</label>
+			<select id="site-mode-select" aria-label="Website type">
+				<option value="business">Business</option>
+				<option value="personal">Personal</option>
+				<option value="product">Product</option>
+				<option value="service">Service</option>
+				<option value="portfolio">Portfolio</option>
+				<option value="shop">Shop</option>
+				<option value="restaurant">Restaurant</option>
+				<option value="event">Event</option>
+				<option value="nonprofit">Nonprofit</option>
+				<option value="blog">Blog</option>
+			</select>
+		</div>
 		<button class="edit-button" id="edit-button" type="button">Edit page</button>
 	</header>
 	<div class="edit-dialog" id="edit-dialog" hidden>
@@ -304,14 +345,19 @@
 			<form id="edit-access-form">
 				<h2 id="edit-dialog-title">Unlock editing</h2>
 				<p id="edit-dialog-note">Enter your edit password. On first use, create one for this browser. Text and uploaded media stay in this browser; this convenience lock is not secure authentication for a public website.</p>
-				<label for="edit-password">Edit password</label>
+				<label id="edit-password-label" for="edit-password">Edit password</label>
 				<input id="edit-password" type="password" minlength="8" autocomplete="current-password" required>
+				<div id="new-password-field" hidden>
+					<label for="new-edit-password">New password</label>
+					<input id="new-edit-password" type="password" minlength="8" autocomplete="new-password">
+				</div>
 				<div id="confirm-password-field" hidden>
 					<label for="confirm-edit-password">Confirm password</label>
 					<input id="confirm-edit-password" type="password" minlength="8" autocomplete="new-password">
 				</div>
 				<p id="edit-access-status" role="status"></p>
 				<div class="edit-dialog-actions">
+					<button class="secondary" id="forgot-edit-password" type="button" hidden>Forgot password?</button>
 					<button class="secondary" id="cancel-edit" type="button">Cancel</button>
 					<button id="edit-access-submit" type="submit">Unlock</button>
 				</div>
@@ -322,6 +368,7 @@
 		<p id="edit-status">Editing is unlocked. Select outlined text or upload media. Files stay in this browser.</p>
 		<div class="edit-toolbar-actions">
 			<label class="effect-toggle" for="showcase-effects-toggle"><input id="showcase-effects-toggle" type="checkbox" checked>3D & glow effects</label>
+			<button class="secondary" id="change-edit-password" type="button">Change password</button>
 			<button class="secondary" id="lock-editing" type="button">Lock</button>
 			<button id="save-edits" type="button">Save changes</button>
 		</div>
@@ -329,28 +376,60 @@
 	<main id="main-content">
 		<section class="hero" id="home">
 			<div class="hero-copy">
-				<div class="eyebrow" data-editable="hero-eyebrow">A business showcase</div>
+				<div class="eyebrow" data-editable="hero-eyebrow" data-site-mode-label="hero-eyebrow">A business showcase</div>
 				<h1>Meet the<br><em>good odd</em><br>things.</h1>
-				<p data-editable="hero-description">Welcome to Oddity. Explore our product and service offers, discover current promotions, meet our members, and find us on social media.</p>
+				<p data-editable="hero-description" data-site-mode-label="hero-description">Welcome to Oddity. Explore our product and service offers, discover current promotions, meet our members, and find us on social media.</p>
+				<div class="hero-actions">
+					<a class="hero-cta hero-cta-primary" href="#offers" data-site-mode-label="hero-cta-primary">Explore offers</a>
+					<a class="hero-cta hero-cta-secondary" href="#connect" data-site-mode-label="hero-cta-secondary">Get in touch</a>
+				</div>
 			</div>
-			<div class="hero-mark" aria-hidden="true"><span class="hero-mark-symbol">oddity</span></div>
+			<div class="hero-visual">
+				<div class="hero-mark" id="opening-intro-placeholder" aria-hidden="true"><span class="hero-mark-symbol">oddity</span></div>
+				<div class="intro-video-frame" id="opening-intro-frame" hidden>
+					<video id="opening-intro-video" controls autoplay muted playsinline preload="metadata" aria-label="Opening introduction video"></video>
+					<button class="skip-intro-button" id="skip-intro" type="button" hidden>Skip intro</button>
+				</div>
+				<div class="media-controls intro-media-controls">
+					<label>Opening intro video <input type="file" accept="video/*" data-media-upload="opening-intro-video"></label>
+					<button type="button" data-media-remove="opening-intro-video">Remove intro video</button>
+					<small>Autoplays muted and stops after 3 minutes 10 seconds. Uploads stay in this browser.</small>
+				</div>
+			</div>
 		</section>
 		<section class="section" id="offers" aria-labelledby="offers-title">
 			<div class="section-head">
-				<div><div class="eyebrow" data-editable="offers-eyebrow">What we offer</div><h2 id="offers-title" data-editable="offers-heading">Products & services</h2></div>
-				<p class="section-intro" data-editable="offers-intro">Showcase your products or services here. These are placeholders, not purchasable items; replace the names and descriptions with your own offers.</p>
+				<div><div class="eyebrow" data-editable="offers-eyebrow" data-site-mode-label="offers-eyebrow">What we offer</div><h2 id="offers-title" data-editable="offers-heading" data-site-mode-label="offers-heading">Products & services</h2></div>
+				<p class="section-intro" data-editable="offers-intro" data-site-mode-label="offers-intro">Showcase your products or services here. These are placeholders, not purchasable items; replace the names and descriptions with your own offers.</p>
 			</div>
 			<div class="offer-grid">
-				<article class="offer-card" data-remove-base="offer" data-base-id="offer-1"><div class="offer-art"><span id="offer-1-image-placeholder" class="media-placeholder">01</span><img id="offer-1-image" class="media-preview" alt="Offer 1" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-1-image"></label><button type="button" data-media-remove="offer-1-image">Remove picture</button></div><span class="tag" data-editable="offer-1-type">Product or service</span><h3 data-editable="offer-1-title">Offer title</h3><p data-editable="offer-1-description">Add a short description, key features, or details visitors should know.</p></article>
-				<article class="offer-card" data-remove-base="offer" data-base-id="offer-2"><div class="offer-art"><span id="offer-2-image-placeholder" class="media-placeholder">02</span><img id="offer-2-image" class="media-preview" alt="Offer 2" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-2-image"></label><button type="button" data-media-remove="offer-2-image">Remove picture</button></div><span class="tag" data-editable="offer-2-type">Product or service</span><h3 data-editable="offer-2-title">Offer title</h3><p data-editable="offer-2-description">Add a short description, key features, or details visitors should know.</p></article>
-				<article class="offer-card" data-remove-base="offer" data-base-id="offer-3"><div class="offer-art"><span id="offer-3-image-placeholder" class="media-placeholder">03</span><img id="offer-3-image" class="media-preview" alt="Offer 3" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-3-image"></label><button type="button" data-media-remove="offer-3-image">Remove picture</button></div><span class="tag" data-editable="offer-3-type">Product or service</span><h3 data-editable="offer-3-title">Offer title</h3><p data-editable="offer-3-description">Add a short description, key features, or details visitors should know.</p></article>
+				<article class="offer-card" data-remove-base="offer" data-base-id="offer-1"><div class="offer-art"><span id="offer-1-image-placeholder" class="media-placeholder">01</span><img id="offer-1-image" class="media-preview" alt="Offer 1" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-1-image"></label><button type="button" data-media-remove="offer-1-image">Remove picture</button></div><span class="tag" data-editable="offer-1-type" data-site-mode-label="offer-type">Product or service</span><h3 data-editable="offer-1-title" data-site-mode-label="offer-title">Offer title</h3><p data-editable="offer-1-description" data-site-mode-label="offer-description">Add a short description, key features, or details visitors should know.</p></article>
+				<article class="offer-card" data-remove-base="offer" data-base-id="offer-2"><div class="offer-art"><span id="offer-2-image-placeholder" class="media-placeholder">02</span><img id="offer-2-image" class="media-preview" alt="Offer 2" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-2-image"></label><button type="button" data-media-remove="offer-2-image">Remove picture</button></div><span class="tag" data-editable="offer-2-type" data-site-mode-label="offer-type">Product or service</span><h3 data-editable="offer-2-title" data-site-mode-label="offer-title">Offer title</h3><p data-editable="offer-2-description" data-site-mode-label="offer-description">Add a short description, key features, or details visitors should know.</p></article>
+				<article class="offer-card" data-remove-base="offer" data-base-id="offer-3"><div class="offer-art"><span id="offer-3-image-placeholder" class="media-placeholder">03</span><img id="offer-3-image" class="media-preview" alt="Offer 3" hidden></div><div class="media-controls"><label>Offer picture <input type="file" accept="image/*" data-media-upload="offer-3-image"></label><button type="button" data-media-remove="offer-3-image">Remove picture</button></div><span class="tag" data-editable="offer-3-type" data-site-mode-label="offer-type">Product or service</span><h3 data-editable="offer-3-title" data-site-mode-label="offer-title">Offer title</h3><p data-editable="offer-3-description" data-site-mode-label="offer-description">Add a short description, key features, or details visitors should know.</p></article>
 			</div>
-			<button class="add-card-button" type="button" data-add-card="offer">+ Add product or service</button>
+			<article class="offer-demo" aria-labelledby="offer-demo-title">
+				<div class="offer-demo-copy">
+					<div class="eyebrow" data-editable="offer-demo-eyebrow" data-site-mode-label="demo-eyebrow">Product walkthrough</div>
+					<h3 id="offer-demo-title" data-editable="offer-demo-title-text" data-site-mode-label="demo-title">See it in action</h3>
+					<p data-editable="offer-demo-description" data-site-mode-label="demo-description">Show visitors how your product works, how to apply or use it, and what results to expect. Upload a short step-by-step demonstration video while editing the page.</p>
+				</div>
+				<div>
+					<div class="offer-demo-frame">
+						<div id="offer-demo-placeholder" class="media-placeholder"><span class="play-mark" aria-hidden="true">▶</span><small>Product demo video</small></div>
+						<video id="offer-demo-video" class="media-preview" controls playsinline preload="metadata" aria-label="Product demonstration video playback and volume controls" hidden></video>
+					</div>
+					<div class="media-controls">
+						<label>Product demo video <input type="file" accept="video/*" data-media-upload="offer-demo-video"></label>
+						<button type="button" data-media-remove="offer-demo-video">Remove demo video</button>
+					</div>
+				</div>
+			</article>
+			<button class="add-card-button" type="button" data-add-card="offer" data-site-mode-label="add-offer">+ Add product or service</button>
 		</section>
 		<section class="section promo-board" id="promotions" aria-labelledby="promotions-title">
 			<div class="section-head">
-				<div><div class="eyebrow" data-editable="promotions-eyebrow">Promotion board</div><h2 id="promotions-title" data-editable="promotions-heading">What's happening</h2></div>
-				<p class="section-intro" data-editable="promotions-intro">Use this board for announcements, event details, seasonal campaigns, or special offers.</p>
+				<div><div class="eyebrow" data-editable="promotions-eyebrow" data-site-mode-label="promotions-eyebrow">Promotion board</div><h2 id="promotions-title" data-editable="promotions-heading" data-site-mode-label="promotions-heading">What's happening</h2></div>
+				<p class="section-intro" data-editable="promotions-intro" data-site-mode-label="promotions-intro">Use this board for announcements, event details, seasonal campaigns, or special offers.</p>
 			</div>
 			<div class="promo-grid">
 				<article class="promo-card" data-remove-base="promotion" data-base-id="promotion-1"><span class="tag" data-editable="promotion-1-type">Announcement</span><h3 data-editable="promotion-1-title">Promotion headline</h3><p data-editable="promotion-1-description">Add campaign details, dates, terms, or event information here.</p></article>
@@ -361,8 +440,8 @@
 		</section>
 		<section class="section" id="videos" aria-labelledby="videos-title">
 			<div class="section-head">
-				<div><div class="eyebrow" data-editable="videos-eyebrow">Watch & discover</div><h2 id="videos-title" data-editable="videos-heading">Videos</h2></div>
-				<p class="section-intro" data-editable="videos-intro">Unlock Edit page and upload a video file that contains audio. Press Play in its player to hear sound, then use the volume control to adjust it. Browsers do not autoplay audio.</p>
+				<div><div class="eyebrow" data-editable="videos-eyebrow" data-site-mode-label="videos-eyebrow">Watch & discover</div><h2 id="videos-title" data-editable="videos-heading" data-site-mode-label="videos-heading">Videos</h2></div>
+				<p class="section-intro" data-editable="videos-intro" data-site-mode-label="videos-intro">Unlock Edit page and upload a video file that contains audio. Press Play in its player to hear sound, then use the volume control to adjust it. Browsers do not autoplay audio.</p>
 			</div>
 			<div class="video-grid">
 				<article class="video-card" data-remove-base="video" data-base-id="video-1"><div class="video-frame"><div id="video-1-placeholder" class="media-placeholder"><span class="play-mark" aria-hidden="true">▶</span><small>Add video</small></div><video id="video-1-file" class="media-preview" controls playsinline preload="metadata" aria-label="Video 1 playback and volume controls" hidden></video></div><div class="media-controls"><label>Video file <input type="file" accept="video/*" data-media-upload="video-1-file"></label><button type="button" data-media-remove="video-1-file">Remove video</button></div><h3 data-editable="video-1-title">Video title</h3><p data-editable="video-1-description">Describe what this video is about.</p></article>
@@ -373,8 +452,8 @@
 		</section>
 		<section class="section" id="members" aria-labelledby="members-title">
 			<div class="section-head">
-				<div><div class="eyebrow" data-editable="members-eyebrow">The people behind it</div><h2 id="members-title" data-editable="members-heading">Business members</h2></div>
-				<p class="section-intro" data-editable="members-intro">Introduce the people in your business, their roles, and the work they do.</p>
+				<div><div class="eyebrow" data-editable="members-eyebrow" data-site-mode-label="members-eyebrow">The people behind it</div><h2 id="members-title" data-editable="members-heading" data-site-mode-label="members-heading">Business members</h2></div>
+				<p class="section-intro" data-editable="members-intro" data-site-mode-label="members-intro">Introduce the people in your business, their roles, and the work they do.</p>
 			</div>
 			<div class="member-grid">
 				<article class="member-card" data-remove-base="member" data-base-id="member-1"><div class="member-avatar"><span id="member-1-image-placeholder" class="media-placeholder">01</span><img id="member-1-image" class="media-preview" alt="Member 1" hidden></div><div class="media-controls"><label>Member picture <input type="file" accept="image/*" data-media-upload="member-1-image"></label><button type="button" data-media-remove="member-1-image">Remove picture</button></div><span class="role" data-editable="member-1-role">Role or title</span><h3 data-editable="member-1-name">Member name</h3><p data-editable="member-1-description">Add a short introduction or area of expertise.</p></article>
@@ -385,16 +464,16 @@
 		</section>
 		<section class="section" id="connect" aria-labelledby="connect-title">
 			<div class="section-head">
-				<div><div class="eyebrow" data-editable="connect-eyebrow">Stay in touch</div><h2 id="connect-title" data-editable="connect-heading">Social & QR links</h2></div>
-				<p class="section-intro" data-editable="connect-intro">Replace the labels with your official social profile links and add your real QR code images. The blank QR frames are placeholders, not scannable codes.</p>
+				<div><div class="eyebrow" data-editable="connect-eyebrow" data-site-mode-label="connect-eyebrow">Stay in touch</div><h2 id="connect-title" data-editable="connect-heading" data-site-mode-label="connect-heading">Social & QR links</h2></div>
+				<p class="section-intro" data-editable="connect-intro" data-site-mode-label="connect-intro">Replace the labels with your official social profile links and add your real QR code images. The blank QR frames are placeholders, not scannable codes.</p>
 			</div>
 			<div class="connect-grid">
-				<article class="connect-card"><h3 data-editable="social-heading">Find us online</h3><p data-editable="social-intro">Add your business's official social media URLs.</p><ul class="social-list"><li data-remove-base="social" data-base-id="social-1"><span data-editable="social-1">Instagram — add profile URL</span></li><li data-remove-base="social" data-base-id="social-2"><span data-editable="social-2">Facebook — add page URL</span></li><li data-remove-base="social" data-base-id="social-3"><span data-editable="social-3">TikTok — add profile URL</span></li></ul><button class="add-card-button" type="button" data-add-card="social">+ Add social link</button></article>
-				<article class="connect-card"><h3 data-editable="qr-heading">Scan to connect</h3><p data-editable="qr-intro">Replace each frame with an exported QR code image for the destination shown.</p><div class="qr-list"><div class="qr-item" data-remove-base="qr" data-base-id="qr-1"><div class="qr-slot"><span id="qr-1-placeholder" class="media-placeholder" data-editable="qr-1">Add a real QR code image — Social profile</span><img id="qr-1-image" class="media-preview" alt="Social profile QR code" hidden></div><div class="media-controls"><label>QR image <input type="file" accept="image/*" data-media-upload="qr-1-image"></label><button type="button" data-media-remove="qr-1-image">Remove</button></div></div><div class="qr-item" data-remove-base="qr" data-base-id="qr-2"><div class="qr-slot"><span id="qr-2-placeholder" class="media-placeholder" data-editable="qr-2">Add a real QR code image — Website or contact</span><img id="qr-2-image" class="media-preview" alt="Website or contact QR code" hidden></div><div class="media-controls"><label>QR image <input type="file" accept="image/*" data-media-upload="qr-2-image"></label><button type="button" data-media-remove="qr-2-image">Remove</button></div></div></div><button class="add-card-button" type="button" data-add-card="qr">+ Add QR code</button></article>
+				<article class="connect-card"><h3 data-editable="social-heading" data-site-mode-label="social-heading">Find us online</h3><p data-editable="social-intro" data-site-mode-label="social-intro">Add your business's official social media URLs.</p><ul class="social-list"><li data-remove-base="social" data-base-id="social-1"><span data-editable="social-1">Instagram — add profile URL</span></li><li data-remove-base="social" data-base-id="social-2"><span data-editable="social-2">Facebook — add page URL</span></li><li data-remove-base="social" data-base-id="social-3"><span data-editable="social-3">TikTok — add profile URL</span></li></ul><button class="add-card-button" type="button" data-add-card="social">+ Add social link</button></article>
+				<article class="connect-card"><h3 data-editable="qr-heading" data-site-mode-label="qr-heading">Scan to connect</h3><p data-editable="qr-intro" data-site-mode-label="qr-intro">Replace each frame with an exported QR code image for the destination shown.</p><div class="qr-list"><div class="qr-item" data-remove-base="qr" data-base-id="qr-1"><div class="qr-slot"><span id="qr-1-placeholder" class="media-placeholder" data-editable="qr-1">Add a real QR code image — Social profile</span><img id="qr-1-image" class="media-preview" alt="Social profile QR code" hidden></div><div class="media-controls"><label>QR image <input type="file" accept="image/*" data-media-upload="qr-1-image"></label><button type="button" data-media-remove="qr-1-image">Remove</button></div></div><div class="qr-item" data-remove-base="qr" data-base-id="qr-2"><div class="qr-slot"><span id="qr-2-placeholder" class="media-placeholder" data-editable="qr-2">Add a real QR code image — Website or contact</span><img id="qr-2-image" class="media-preview" alt="Website or contact QR code" hidden></div><div class="media-controls"><label>QR image <input type="file" accept="image/*" data-media-upload="qr-2-image"></label><button type="button" data-media-remove="qr-2-image">Remove</button></div></div></div><button class="add-card-button" type="button" data-add-card="qr">+ Add QR code</button></article>
 			</div>
 		</section>
 	</main>
-	<footer><a class="footer-brand" href="#home">oddity.</a><span data-editable="footer-contact">Business showcase · Replace this footer with your contact details.</span><span data-editable="footer-copyright">© 2026 Oddity</span></footer>
+	<footer><a class="footer-brand" href="#home">oddity.</a><span data-editable="footer-contact" data-site-mode-label="footer-contact">Business showcase · Replace this footer with your contact details.</span><span data-editable="footer-copyright">© 2026 Oddity</span></footer>
 	<script>
 		const THEME_PREFERENCE_KEY='oddity-showcase-color-theme-v1';
 		const themeSelect=document.getElementById('theme-select');
@@ -421,20 +500,294 @@
 				themeStatus.textContent='Theme changed, but could not save the preference: '+error.message;
 			}
 		});
+		const SITE_MODE_PREFERENCE_KEY='oddity-showcase-site-mode-v1';
+		const siteModeSelect=document.getElementById('site-mode-select');
+		const siteModeLabels={
+			business:{
+				'announcement-title':'Oddity business showcase',
+				'nav-offers':'Offers','nav-promotions':'Promotions','nav-videos':'Videos','nav-members':'Members','nav-connect':'Connect',
+				'hero-eyebrow':'A business showcase',
+				'hero-description':'Welcome to Oddity. Explore our product and service offers, discover current promotions, meet our members, and find us on social media.',
+				'hero-cta-primary':'Explore offers','hero-cta-secondary':'Get in touch',
+				'offers-eyebrow':'What we offer','offers-heading':'Products & services',
+				'offers-intro':'Showcase your products or services here. These are placeholders, not purchasable items; replace the names and descriptions with your own offers.',
+				'offer-type':'Product or service','offer-title':'Offer title','offer-description':'Add a short description, key features, or details visitors should know.',
+				'add-offer':'+ Add product or service',
+				'promotions-eyebrow':'Promotion board','promotions-heading':"What's happening",
+				'promotions-intro':'Use this board for announcements, event details, seasonal campaigns, or special offers.',
+				'videos-eyebrow':'Watch & discover','videos-heading':'Videos',
+				'videos-intro':'Browse videos about our business, offers, and people.',
+				'members-eyebrow':'The people behind it','members-heading':'Business members',
+				'members-intro':'Introduce the people in your business, their roles, and the work they do.',
+				'connect-eyebrow':'Stay in touch','connect-heading':'Social & QR links',
+				'connect-intro':'Connect with us through our social channels or scan a QR code.',
+				'demo-eyebrow':'Product walkthrough','demo-title':'See it in action',
+				'demo-description':'Show visitors how your product works, how to apply or use it, and what results to expect.',
+				'social-heading':'Find us online','social-intro':"Add your business's official social media URLs.",
+				'qr-heading':'Scan to connect','qr-intro':'Add QR codes that link visitors to your profiles or website.',
+				'footer-contact':'Business showcase · Replace this footer with your contact details.'
+			},
+			personal:{
+				'announcement-title':'Personal portfolio',
+				'nav-offers':'My work','nav-promotions':'Highlights','nav-videos':'Videos','nav-members':'People','nav-connect':'Contact',
+				'hero-eyebrow':'A personal portfolio',
+				'hero-description':'Browse my work, discover what I care about, and find ways to connect.',
+				'hero-cta-primary':'See my work','hero-cta-secondary':'Contact me',
+				'offers-eyebrow':'A closer look','offers-heading':'My work & interests',
+				'offers-intro':'Share projects, interests, and the work you want people to discover.',
+				'offer-type':'Project','offer-title':'Project title','offer-description':'Describe the project, your role, or what you learned.',
+				'add-offer':'+ Add project',
+				'promotions-eyebrow':"What's new",'promotions-heading':'Recent highlights',
+				'promotions-intro':'Share recent news, milestones, events, or personal updates.',
+				'videos-eyebrow':'Watch & listen','videos-heading':'My videos',
+				'videos-intro':'Share videos that introduce you, your interests, or your work.',
+				'members-eyebrow':'People in my life','members-heading':'Friends & collaborators',
+				'members-intro':'Introduce friends, collaborators, or people who inspire your work.',
+				'connect-eyebrow':'Find me online','connect-heading':'Contact & social links',
+				'connect-intro':'Share the best ways for people to follow your work or get in touch.',
+				'demo-eyebrow':'Featured story','demo-title':'A closer look at my work',
+				'demo-description':'Use this video to introduce yourself, explain a project, or share a behind-the-scenes look.',
+				'social-heading':'Find me online','social-intro':'Add the social profiles you want people to visit.',
+				'qr-heading':'Scan to connect','qr-intro':'Add QR codes for your portfolio, profiles, or contact details.',
+				'footer-contact':'Personal portfolio · Add your preferred contact details.'
+			},
+			product:{
+				'announcement-title':'Product showcase',
+				'nav-offers':'Product','nav-promotions':'Highlights','nav-videos':'Demo','nav-members':'Team','nav-connect':'Get product',
+				'hero-eyebrow':'A product showcase',
+				'hero-description':'Discover what this product offers, see it in action, and learn how it can help.',
+				'hero-cta-primary':'Explore product','hero-cta-secondary':'Ask about it',
+				'offers-eyebrow':'Made to make a difference','offers-heading':'Product overview',
+				'offers-intro':'Highlight the product, its key features, and the problems it helps solve.',
+				'offer-type':'Feature','offer-title':'Feature title','offer-description':'Explain this feature and how it helps the people who use the product.',
+				'add-offer':'+ Add product feature',
+				'promotions-eyebrow':'Product updates','promotions-heading':'News & highlights',
+				'promotions-intro':'Share product announcements, launches, updates, or special offers.',
+				'videos-eyebrow':'Watch the product work','videos-heading':'Product demos',
+				'videos-intro':'Show how the product works and help people get started.',
+				'members-eyebrow':'The team behind it','members-heading':'Meet the team',
+				'members-intro':'Introduce the people who designed, built, or support this product.',
+				'connect-eyebrow':'Get the product','connect-heading':'Learn more & connect',
+				'connect-intro':'Link to the product page, purchase information, or support channels.',
+				'demo-eyebrow':'Product walkthrough','demo-title':'See the product in action',
+				'demo-description':'Show the product in use, explain its key features, and help viewers understand how to get started.',
+				'social-heading':'Follow product updates','social-intro':'Add official product channels and community profiles.',
+				'qr-heading':'Explore the product','qr-intro':'Add QR codes for the product page, download, or support.',
+				'footer-contact':'Product showcase · Add a link or details to learn more.'
+			},
+			service:{
+				'announcement-title':'Service showcase',
+				'nav-offers':'Services','nav-promotions':'Offers','nav-videos':'How it works','nav-members':'Our team','nav-connect':'Contact',
+				'hero-eyebrow':'A service showcase',
+				'hero-description':'Explore our services, see how we work, meet the team, and find the right way to get started.',
+				'hero-cta-primary':'Explore services','hero-cta-secondary':'Request a service',
+				'offers-eyebrow':'How we help','offers-heading':'Our services',
+				'offers-intro':'Describe the services you provide, who they help, and what clients can expect.',
+				'offer-type':'Service','offer-title':'Service title','offer-description':'Explain what this service includes and who it is designed for.',
+				'add-offer':'+ Add service',
+				'promotions-eyebrow':'Current offers','promotions-heading':'Special offers & updates',
+				'promotions-intro':'Share service updates, availability, events, or current offers.',
+				'videos-eyebrow':'See how it works','videos-heading':'Service walkthroughs',
+				'videos-intro':'Explain your process, show your service in action, and answer common questions.',
+				'members-eyebrow':'Meet your team','members-heading':'The people who help',
+				'members-intro':'Introduce the people who deliver your services and support your clients.',
+				'connect-eyebrow':'Take the next step','connect-heading':'Contact & booking',
+				'connect-intro':'Tell visitors how to ask questions, request a quote, or book your service.',
+				'demo-eyebrow':'How it works','demo-title':'See our service in action',
+				'demo-description':'Walk through your process, show what clients can expect, and explain how to get started.',
+				'social-heading':'Follow our work','social-intro':'Add official channels where clients can learn about your services.',
+				'qr-heading':'Scan to get started','qr-intro':'Add QR codes for booking, enquiries, or service information.',
+				'footer-contact':'Service showcase · Add your contact details to get started.'
+			}
+		};
+		Object.assign(siteModeLabels,{
+			portfolio:Object.assign({},siteModeLabels.personal,{
+				'announcement-title':'Portfolio',
+				'nav-offers':'Work','nav-promotions':'Updates','nav-videos':'Process','nav-members':'Collaborators','nav-connect':'Contact',
+				'hero-eyebrow':'A creative portfolio',
+				'hero-description':'Explore selected work, creative projects, and the people behind them.',
+				'hero-cta-primary':'View my work','hero-cta-secondary':"Let's connect",
+				'offers-eyebrow':'Selected work','offers-heading':'Projects & case studies',
+				'offers-intro':'Showcase projects, explain your role, and share the impact of your work.',
+				'offer-type':'Project','offer-title':'Project title','offer-description':'Describe the goal, your approach, and the outcome.',
+				'add-offer':'+ Add project',
+				'promotions-eyebrow':'Latest updates','promotions-heading':'News & milestones',
+				'videos-eyebrow':'Behind the work','videos-heading':'Process & stories',
+				'members-heading':'Collaborators',
+				'demo-eyebrow':'Featured project','demo-title':'A closer look at my work',
+				'demo-description':'Walk through a project, your process, or the ideas behind your portfolio.',
+				'footer-contact':'Portfolio · Add your preferred contact details.'
+			}),
+			shop:Object.assign({},siteModeLabels.product,{
+				'announcement-title':'Shop showcase',
+				'nav-offers':'Shop','nav-promotions':'Deals','nav-videos':'Product demos','nav-members':'Our team','nav-connect':'Contact',
+				'hero-eyebrow':'A closer look at our collection',
+				'hero-description':'Discover featured products, learn what makes them special, and find out how to order.',
+				'hero-cta-primary':'Explore the collection','hero-cta-secondary':'Ask a question',
+				'offers-eyebrow':'Featured collection','offers-heading':'Products',
+				'offers-intro':'Showcase your products, key details, and links to ordering information.',
+				'offer-type':'Product','offer-title':'Product name','offer-description':'Describe the product and tell visitors where to learn more or order.',
+				'add-offer':'+ Add product',
+				'promotions-eyebrow':'New & noteworthy','promotions-heading':'Deals & new arrivals',
+				'promotions-intro':'Share new arrivals, seasonal collections, and current offers.',
+				'connect-eyebrow':'Questions or orders?','connect-heading':'Contact the shop',
+				'connect-intro':'Add your store link, ordering details, and customer support channels.',
+				'demo-eyebrow':'Product spotlight','demo-title':'See it up close',
+				'demo-description':'Show the product in use, highlight its details, and explain how customers can get it.',
+				'social-heading':'Follow the shop','social-intro':'Add official shop profiles and product updates.',
+				'qr-heading':'Shop or learn more','qr-intro':'Add QR codes that link to your store, catalog, or support page.',
+				'footer-contact':'Shop showcase · Add store and customer support details.'
+			}),
+			restaurant:Object.assign({},siteModeLabels.business,{
+				'announcement-title':'Restaurant showcase',
+				'nav-offers':'Menu','nav-promotions':'Specials','nav-videos':'Gallery','nav-members':'Our team','nav-connect':'Visit us',
+				'hero-eyebrow':'A taste of what we do',
+				'hero-description':'Explore our menu highlights, discover what is happening, and find out where to visit us.',
+				'hero-cta-primary':'Explore the menu','hero-cta-secondary':'Find us',
+				'offers-eyebrow':'Made with care','offers-heading':'Menu highlights',
+				'offers-intro':'Feature signature dishes, drinks, and options your guests will love.',
+				'offer-type':'Menu highlight','offer-title':'Dish or drink name','offer-description':'Describe the ingredients, flavors, or what makes it a favorite.',
+				'add-offer':'+ Add menu item',
+				'promotions-eyebrow':"What's cooking",'promotions-heading':'Specials & events',
+				'promotions-intro':'Share seasonal menus, special events, opening hours, or current offers.',
+				'videos-eyebrow':'From our kitchen','videos-heading':'Food & atmosphere',
+				'videos-intro':'Share videos of signature dishes, the kitchen, or the dining experience.',
+				'members-eyebrow':'The people who make it','members-heading':'Meet our team',
+				'members-intro':'Introduce the people who prepare, serve, and welcome your guests.',
+				'connect-eyebrow':'Come say hello','connect-heading':'Visit or contact us',
+				'connect-intro':'Add your address, opening hours, reservation details, and contact links.',
+				'demo-eyebrow':'A taste of our kitchen','demo-title':'See how it comes together',
+				'demo-description':'Give guests a look at how your dishes are made or what they can expect when they visit.',
+				'social-heading':'Follow our kitchen','social-intro':'Add your official restaurant and menu profiles.',
+				'qr-heading':'Menu & location','qr-intro':'Add QR codes for your menu, map, or reservation information.',
+				'footer-contact':'Restaurant · Add your address, opening hours, and contact details.'
+			}),
+			event:Object.assign({},siteModeLabels.business,{
+				'announcement-title':'Event information',
+				'nav-offers':'Event','nav-promotions':'Schedule','nav-videos':'Preview','nav-members':'Hosts','nav-connect':'Attend',
+				'hero-eyebrow':'You are invited',
+				'hero-description':'Find event details, explore the schedule, meet the hosts, and learn how to take part.',
+				'hero-cta-primary':'Explore event details','hero-cta-secondary':'Get event updates',
+				'offers-eyebrow':'Plan your visit','offers-heading':'Event details',
+				'offers-intro':'Share the event program, activities, venue information, and what attendees can expect.',
+				'offer-type':'Event detail','offer-title':'Activity or session','offer-description':'Add the time, location, and details attendees need to know.',
+				'add-offer':'+ Add event detail',
+				'promotions-eyebrow':'Keep up to date','promotions-heading':'Announcements & schedule',
+				'promotions-intro':'Post schedule changes, important reminders, and event announcements.',
+				'videos-eyebrow':'Get a preview','videos-heading':'Event previews',
+				'videos-intro':'Share event previews, past highlights, or helpful attendee information.',
+				'members-eyebrow':'Your hosts','members-heading':'Speakers & organizers',
+				'members-intro':'Introduce speakers, organizers, and the people attendees will meet.',
+				'connect-eyebrow':'Join us','connect-heading':'Attend or enquire',
+				'connect-intro':'Add attendance, accessibility, venue, and event contact information.',
+				'demo-eyebrow':'Event preview','demo-title':'Take a look inside',
+				'demo-description':'Show the venue, activities, or highlights so attendees know what to expect.',
+				'social-heading':'Follow event updates','social-intro':'Add official event channels and community links.',
+				'qr-heading':'Event information','qr-intro':'Add QR codes for the schedule, map, or attendance details.',
+				'footer-contact':'Event information · Add venue and organizer contact details.'
+			}),
+			nonprofit:Object.assign({},siteModeLabels.business,{
+				'announcement-title':'Our community mission',
+				'nav-offers':'Programs','nav-promotions':'Impact','nav-videos':'Stories','nav-members':'People','nav-connect':'Support',
+				'hero-eyebrow':'Working together for change',
+				'hero-description':'Learn about our programs, the people we serve, and how you can support our mission.',
+				'hero-cta-primary':'Explore programs','hero-cta-secondary':'Get involved',
+				'offers-eyebrow':'What we do','offers-heading':'Programs & services',
+				'offers-intro':'Explain who your programs support, what they provide, and how to get involved.',
+				'offer-type':'Program','offer-title':'Program name','offer-description':'Describe the need addressed and the impact this program aims to make.',
+				'add-offer':'+ Add program',
+				'promotions-eyebrow':'Our progress','promotions-heading':'Impact & updates',
+				'promotions-intro':'Share community stories, milestones, events, and transparent updates.',
+				'videos-eyebrow':'Stories from our community','videos-heading':'Stories & impact',
+				'videos-intro':'Share stories about your mission, programs, and community impact.',
+				'members-eyebrow':'People behind the mission','members-heading':'Our team & volunteers',
+				'members-intro':'Introduce the people and volunteers who make your work possible.',
+				'connect-eyebrow':'Be part of the change','connect-heading':'Support our mission',
+				'connect-intro':'Add ways to volunteer, partner, learn more, or support your work.',
+				'demo-eyebrow':'Our work in action','demo-title':'See the impact together',
+				'demo-description':'Show how your programs work and the difference community support can make.',
+				'social-heading':'Follow our mission','social-intro':'Add official community and organization profiles.',
+				'qr-heading':'Get involved','qr-intro':'Add QR codes for volunteering, programs, or giving information.',
+				'footer-contact':'Nonprofit · Add organization and community contact details.'
+			}),
+			blog:Object.assign({},siteModeLabels.personal,{
+				'announcement-title':'The latest from the blog',
+				'nav-offers':'Articles','nav-promotions':'Latest','nav-videos':'Watch','nav-members':'About','nav-connect':'Follow',
+				'hero-eyebrow':'Notes, ideas & stories',
+				'hero-description':'Read the latest articles, explore favorite topics, and follow along for new stories.',
+				'hero-cta-primary':'Read the latest','hero-cta-secondary':'Follow along',
+				'offers-eyebrow':'Explore the archive','offers-heading':'Articles & topics',
+				'offers-intro':'Feature recent posts, useful guides, and the topics your readers care about.',
+				'offer-type':'Article','offer-title':'Post title','offer-description':'Write a short summary that helps readers decide what to explore.',
+				'add-offer':'+ Add article',
+				'promotions-eyebrow':'Fresh from the blog','promotions-heading':'Recent posts',
+				'promotions-intro':'Highlight new writing, announcements, and upcoming posts.',
+				'videos-eyebrow':'More to explore','videos-heading':'Videos & audio',
+				'videos-intro':'Share companion videos, interviews, or audio stories.',
+				'members-eyebrow':'Meet the author','members-heading':'About the writer',
+				'members-intro':'Introduce the author, contributors, or people featured in your stories.',
+				'connect-eyebrow':'Never miss a post','connect-heading':'Follow & connect',
+				'connect-intro':'Add social profiles, a newsletter link, or other ways to follow new posts.',
+				'demo-eyebrow':'Featured story','demo-title':'Watch the latest story',
+				'demo-description':'Use this space for a video introduction, interview, or story related to your latest writing.',
+				'social-heading':'Follow the blog','social-intro':'Add profiles where readers can follow and share your posts.',
+				'qr-heading':'Read & follow','qr-intro':'Add QR codes for your blog, newsletter, or featured article.',
+				'footer-contact':'Blog · Add author, newsletter, or contact details.'
+			})
+		});
+		let selectedSiteMode='business';
+		try{
+			const savedSiteMode=localStorage.getItem(SITE_MODE_PREFERENCE_KEY);
+			if(savedSiteMode!==null){
+				if(!Object.prototype.hasOwnProperty.call(siteModeLabels,savedSiteMode))throw new Error('The saved website type is invalid.');
+				selectedSiteMode=savedSiteMode;
+			}
+		}catch(error){
+			themeStatus.textContent='Could not load the saved website type: '+error.message;
+		}
+		siteModeSelect.value=selectedSiteMode;
+		const applySiteMode=mode=>{
+			const labels=siteModeLabels[mode];
+			if(!labels)return false;
+			document.querySelectorAll('[data-site-mode-label]').forEach(element=>{
+				const key=element.dataset.siteModeLabel;
+				const currentLabel=element.textContent.trim();
+				const isPresetLabel=Object.values(siteModeLabels).some(modeLabels=>modeLabels[key]===currentLabel);
+				if(isPresetLabel&&typeof labels[key]==='string')element.textContent=labels[key];
+			});
+			document.documentElement.dataset.siteMode=mode;
+			siteModeSelect.value=mode;
+			selectedSiteMode=mode;
+			return true;
+		};
+		siteModeSelect.addEventListener('change',()=>{
+			if(!applySiteMode(siteModeSelect.value))return;
+			try{
+				localStorage.setItem(SITE_MODE_PREFERENCE_KEY,selectedSiteMode);
+				themeStatus.textContent='Website type set to '+siteModeSelect.options[siteModeSelect.selectedIndex].text+'.';
+			}catch(error){
+				themeStatus.textContent='Website type changed, but could not save the preference: '+error.message;
+			}
+		});
 		const EDIT_PASSWORD_KEY='oddity-showcase-edit-password-v1';
 		const EDIT_CONTENT_KEY='oddity-showcase-edit-content-v1';
 		const editButton=document.getElementById('edit-button');
 		const editDialog=document.getElementById('edit-dialog');
 		const editForm=document.getElementById('edit-access-form');
 		const passwordInput=document.getElementById('edit-password');
+		const passwordLabel=document.getElementById('edit-password-label');
+		const newPasswordField=document.getElementById('new-password-field');
+		const newPasswordInput=document.getElementById('new-edit-password');
 		const confirmPasswordField=document.getElementById('confirm-password-field');
 		const confirmPasswordInput=document.getElementById('confirm-edit-password');
+		const forgotPasswordButton=document.getElementById('forgot-edit-password');
 		const editDialogTitle=document.getElementById('edit-dialog-title');
 		const editDialogNote=document.getElementById('edit-dialog-note');
 		const editAccessStatus=document.getElementById('edit-access-status');
 		const editAccessSubmit=document.getElementById('edit-access-submit');
 		const editToolbar=document.getElementById('edit-toolbar');
 		const editStatus=document.getElementById('edit-status');
+		let passwordDialogMode='unlock';
 		const EFFECTS_PREFERENCE_KEY='oddity-showcase-effects-v1';
 		const showcaseEffectsToggle=document.getElementById('showcase-effects-toggle');
 		let effectsPreferenceError='';
@@ -468,9 +821,11 @@
 		const mediaStoreName='photos';
 		const mediaKeyPrefix='showcase:';
 		const mediaSlots=[
+			{key:'opening-intro-video',kind:'video',placeholder:'opening-intro-placeholder'},
 			{key:'offer-1-image',kind:'image',placeholder:'offer-1-image-placeholder'},
 			{key:'offer-2-image',kind:'image',placeholder:'offer-2-image-placeholder'},
 			{key:'offer-3-image',kind:'image',placeholder:'offer-3-image-placeholder'},
+			{key:'offer-demo-video',kind:'video',placeholder:'offer-demo-placeholder'},
 			{key:'video-1-file',kind:'video',placeholder:'video-1-placeholder'},
 			{key:'video-2-file',kind:'video',placeholder:'video-2-placeholder'},
 			{key:'video-3-file',kind:'video',placeholder:'video-3-placeholder'},
@@ -481,6 +836,8 @@
 			{key:'qr-2-image',kind:'image',placeholder:'qr-2-placeholder'}
 		];
 		const mediaObjectUrls=new Map();
+		const openingIntroFrame=document.getElementById('opening-intro-frame');
+		const skipIntroButton=document.getElementById('skip-intro');
 		let mediaDatabasePromise,mediaStorageError='';
 		const openMediaDatabase=()=>{
 			if(!mediaDatabasePromise){
@@ -514,6 +871,7 @@
 			const preview=document.getElementById(slot.key);
 			const placeholder=document.getElementById(slot.placeholder);
 			if(!preview||!placeholder)return;
+			const isOpeningIntro=slot.key==='opening-intro-video';
 			const previousUrl=mediaObjectUrls.get(slot.key);
 			if(previousUrl){URL.revokeObjectURL(previousUrl);mediaObjectUrls.delete(slot.key)}
 			if(!blob){
@@ -521,19 +879,32 @@
 				preview.removeAttribute('src');
 				if(slot.kind==='video')preview.load();
 				placeholder.hidden=false;
+				if(isOpeningIntro){openingIntroFrame.hidden=true;skipIntroButton.hidden=true}
 				return;
 			}
 			const objectUrl=URL.createObjectURL(blob);
 			mediaObjectUrls.set(slot.key,objectUrl);
 			if(slot.kind==='video'){
 				preview.controls=true;
-				preview.muted=false;
+				preview.muted=slot.key==='opening-intro-video';
+				preview.autoplay=slot.key==='opening-intro-video';
 			}
 			preview.src=objectUrl;
 			preview.hidden=false;
 			placeholder.hidden=true;
+			if(isOpeningIntro){openingIntroFrame.hidden=false;skipIntroButton.hidden=false}
 			if(slot.kind==='video')preview.load();
 		};
+		const openingIntroVideo=document.getElementById('opening-intro-video');
+		skipIntroButton.addEventListener('click',()=>{
+			openingIntroVideo.pause();
+			openingIntroFrame.hidden=true;
+			document.getElementById('opening-intro-placeholder').hidden=false;
+			skipIntroButton.hidden=true;
+		});
+		openingIntroVideo.addEventListener('timeupdate',()=>{
+			if(openingIntroVideo.currentTime>=190)openingIntroVideo.pause();
+		});
 		const EXTRA_ITEMS_KEY='oddity-showcase-extra-items-v1';
 		const REMOVED_BASE_ITEMS_KEY='oddity-showcase-removed-base-items-v1';
 		const removedBaseItems={offer:[],promotion:[],video:[],member:[],qr:[],social:[]};
@@ -685,6 +1056,7 @@
 		};
 		try{applySavedContent()}
 		catch(error){console.error('Could not load saved showcase edits.',error)}
+		applySiteMode(selectedSiteMode);
 		const saveEdits=()=>{
 			try{
 				const content={};
@@ -710,6 +1082,7 @@
 			}
 			document.querySelector(extraItemConfigs[type].container).append(card);
 			if(slot)mediaSlots.push(slot);
+			applySiteMode(selectedSiteMode);
 			card.querySelectorAll('[data-editable]').forEach(element=>{
 				element.contentEditable='plaintext-only';
 				element.spellcheck=true;
@@ -740,23 +1113,55 @@
 			const firstEditable=getEditableElements()[0];
 			if(firstEditable)firstEditable.focus();
 		};
+		const setPasswordDialogMode=(mode,storageError='')=>{
+			passwordDialogMode=mode;
+			const hasNewPassword=mode==='create'||mode==='change'||mode==='reset';
+			const needsCurrentPassword=mode==='unlock'||mode==='change';
+			passwordLabel.textContent=needsCurrentPassword?'Edit password':'New password';
+			newPasswordField.hidden=mode!=='change';
+			newPasswordInput.required=mode==='change';
+			confirmPasswordField.hidden=!hasNewPassword;
+			confirmPasswordInput.required=hasNewPassword;
+			passwordInput.autocomplete=needsCurrentPassword?'current-password':'new-password';
+			forgotPasswordButton.hidden=mode!=='unlock';
+			if(mode==='change'){
+				editDialogTitle.textContent='Change edit password';
+				editDialogNote.textContent='Enter your current password, then choose a new one of at least 8 characters.';
+				editAccessSubmit.textContent='Change password';
+			}else if(mode==='reset'){
+				editDialogTitle.textContent='Reset edit password';
+				editDialogNote.textContent='This local reset does not verify your identity: anyone with access to this page in this browser can reset the edit password. Your saved page content will not be deleted. This is not secure authentication for a public website.';
+				editAccessSubmit.textContent='Reset password';
+			}else if(mode==='create'){
+				editDialogTitle.textContent='Create edit password';
+				editDialogNote.textContent='Create a password of at least 8 characters. Text and media stay in this browser; this convenience lock is not secure authentication for a public website.';
+				editAccessSubmit.textContent='Set password & edit';
+			}else{
+				editDialogTitle.textContent='Unlock editing';
+				editDialogNote.textContent='Enter your edit password. Text and uploaded media stay in this browser; this convenience lock does not secure a public website.';
+				editAccessSubmit.textContent='Unlock';
+			}
+			editAccessStatus.textContent=storageError;
+		};
 		const openEditDialog=()=>{
 			let hasPassword=false,storageError='';
 			try{hasPassword=Boolean(localStorage.getItem(EDIT_PASSWORD_KEY))}
 			catch(error){storageError='Browser storage is unavailable: '+error.message}
-			editDialogTitle.textContent=hasPassword?'Unlock editing':'Create edit password';
-			editDialogNote.textContent=hasPassword
-				?'Enter your edit password. Text and uploaded media stay in this browser; this convenience lock does not secure a public website.'
-				:'Create a password of at least 8 characters. Text and media stay in this browser; this convenience lock is not secure authentication for a public website.';
-			confirmPasswordField.hidden=hasPassword;
-			confirmPasswordInput.required=!hasPassword;
-			passwordInput.autocomplete=hasPassword?'current-password':'new-password';
-			editAccessSubmit.textContent=hasPassword?'Unlock':'Set password & edit';
-			editAccessStatus.textContent=storageError;
+			setPasswordDialogMode(hasPassword?'unlock':'create',storageError);
+			editDialog.hidden=false;
+			passwordInput.focus();
+		};
+		const openChangePasswordDialog=()=>{
+			setPasswordDialogMode('change');
 			editDialog.hidden=false;
 			passwordInput.focus();
 		};
 		editButton.addEventListener('click',openEditDialog);
+		document.getElementById('change-edit-password').addEventListener('click',openChangePasswordDialog);
+		forgotPasswordButton.addEventListener('click',()=>{
+			setPasswordDialogMode('reset');
+			passwordInput.focus();
+		});
 		document.getElementById('cancel-edit').addEventListener('click',closeEditDialog);
 		editDialog.addEventListener('click',event=>{if(event.target===editDialog)closeEditDialog()});
 		const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
@@ -794,33 +1199,45 @@
 		document.addEventListener('keydown',event=>{
 			if(event.key==='Escape'&&!editDialog.hidden)closeEditDialog();
 		});
+		const checkSavedPassword=async(password,savedPassword)=>{
+			let record;
+			try{record=JSON.parse(savedPassword)}
+			catch(parseError){
+				if(!/^[a-f0-9]{64}$/i.test(savedPassword))throw new Error('The saved edit password is invalid. Clear this site’s local data to set a new one.');
+				return {matches:await hashLegacyPassword(password)===savedPassword,legacy:true};
+			}
+			if(!record||typeof record.salt!=='string'||!/^[a-f0-9]{32}$/i.test(record.salt)||typeof record.hash!=='string'||!/^[a-f0-9]{64}$/i.test(record.hash)){
+				throw new Error('The saved edit password is invalid. Clear this site’s local data to set a new one.');
+			}
+			return {matches:(await hashPassword(password,record.salt)).hash===record.hash,legacy:false};
+		};
 		editForm.addEventListener('submit',async event=>{
 			event.preventDefault();
 			editAccessStatus.textContent='';
 			try{
 				const savedPassword=localStorage.getItem(EDIT_PASSWORD_KEY);
-				if(savedPassword){
-					let record;
-					try{record=JSON.parse(savedPassword)}
-					catch(parseError){
-						if(!/^[a-f0-9]{64}$/i.test(savedPassword))throw new Error('The saved edit password is invalid. Clear this site’s local data to set a new one.');
-						if(await hashLegacyPassword(passwordInput.value)!==savedPassword){editAccessStatus.textContent='That password is not correct.';return}
-						localStorage.setItem(EDIT_PASSWORD_KEY,JSON.stringify(await hashPassword(passwordInput.value)));
-						unlockEditor();
-						return;
-					}
-					if(!record||typeof record.salt!=='string'||!/^[a-f0-9]{32}$/i.test(record.salt)||typeof record.hash!=='string'||!/^[a-f0-9]{64}$/i.test(record.hash)){
-						throw new Error('The saved edit password is invalid. Clear this site’s local data to set a new one.');
-					}
-					const passwordRecord=await hashPassword(passwordInput.value,record.salt);
-					if(passwordRecord.hash!==record.hash){editAccessStatus.textContent='That password is not correct.';return}
-				}else{
+				if(passwordDialogMode==='reset'||passwordDialogMode==='create'){
 					if(passwordInput.value!==confirmPasswordInput.value){editAccessStatus.textContent='The passwords do not match.';return}
+					if(passwordDialogMode==='create'&&savedPassword)throw new Error('An edit password is already set. Unlock editing before changing it.');
 					localStorage.setItem(EDIT_PASSWORD_KEY,JSON.stringify(await hashPassword(passwordInput.value)));
+					unlockEditor();
+					if(passwordDialogMode==='reset')editStatus.textContent='Edit password reset. Editing is unlocked.';
+					return;
 				}
-				unlockEditor();
+				if(!savedPassword)throw new Error('No edit password is set. Close this dialog and create one to continue.');
+				const passwordCheck=await checkSavedPassword(passwordInput.value,savedPassword);
+				if(!passwordCheck.matches){editAccessStatus.textContent='That password is not correct.';return}
+				if(passwordDialogMode==='change'){
+					if(newPasswordInput.value!==confirmPasswordInput.value){editAccessStatus.textContent='The new passwords do not match.';return}
+					localStorage.setItem(EDIT_PASSWORD_KEY,JSON.stringify(await hashPassword(newPasswordInput.value)));
+					closeEditDialog();
+					editStatus.textContent='Edit password changed.';
+				}else{
+					if(passwordCheck.legacy)localStorage.setItem(EDIT_PASSWORD_KEY,JSON.stringify(await hashPassword(passwordInput.value)));
+					unlockEditor();
+				}
 			}catch(error){
-				editAccessStatus.textContent=error.message||'Could not unlock editing.';
+				editAccessStatus.textContent=error.message||'Could not update the edit password.';
 			}
 		});
 		document.addEventListener('change',async event=>{
