@@ -773,7 +773,7 @@
 			return true;
 		};
 		siteModeSelect.addEventListener('change',()=>{
-			if(!document.body.classList.contains('edit-mode')){
+			if(siteModeSelect.disabled||!document.body.classList.contains('edit-mode')){
 				siteModeSelect.value=selectedSiteMode;
 				return;
 			}
