@@ -138,6 +138,7 @@
 		.theme-control select { max-width: 132px; padding: 8px 26px 8px 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); font: 600 10px var(--sans); }
 		.theme-control select:disabled { opacity: .58; cursor: not-allowed; }
 		.theme-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+		.share-site-status { max-width: 260px; color: var(--muted); font-size: 10px; line-height: 1.4; }
 		.edit-dialog[hidden],.edit-toolbar[hidden] { display: none; }
 		.edit-dialog { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 20px; background: #18251e99; }
 		.edit-dialog-panel { width: min(420px,100%); padding: 24px; background: var(--paper); box-shadow: 0 20px 60px #18251e55; }
@@ -349,8 +350,8 @@
 					<option value="blog">Blog</option>
 				</select>
 			</div>
-			<button class="edit-button" id="share-site-button" type="button">Share site</button>
-			<span class="theme-status" id="share-site-status" role="status" aria-live="polite"></span>
+			<button class="edit-button" id="share-site-button" type="button">Share site link</button>
+			<span class="share-site-status" id="share-site-status" role="status" aria-live="polite"></span>
 			<a class="edit-button" id="publish-site-button" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener noreferrer" hidden>GitHub Pages guide</a>
 			<button class="edit-button" id="edit-button" type="button">Edit page</button>
 		</div>
@@ -518,34 +519,47 @@
 		const shareSiteButton=document.getElementById('share-site-button');
 		const shareSiteStatus=document.getElementById('share-site-status');
 		const publishSiteButton=document.getElementById('publish-site-button');
+		const isLocalWebsite=()=>{
+			const hostname=window.location.hostname.toLowerCase();
+			return !['http:','https:'].includes(window.location.protocol)
+				|| hostname==='localhost'
+				|| hostname.endsWith('.localhost')
+				|| hostname==='127.0.0.1'
+				|| hostname==='::1'
+				|| hostname.endsWith('.local')
+				|| /^10(?:\.\d{1,3}){3}$/.test(hostname)
+				|| /^192\.168(?:\.\d{1,3}){2}$/.test(hostname)
+				|| /^172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}$/.test(hostname);
+		};
 		shareSiteButton.addEventListener('click',async()=>{
-			if(!['http:','https:'].includes(window.location.protocol)){
+			if(isLocalWebsite()){
 				publishSiteButton.hidden=false;
-				shareSiteStatus.textContent='This page is local. Upload index.html to a GitHub repository and enable GitHub Pages, then share its public URL.';
+				shareSiteStatus.textContent='This page is not online yet. Publish it first, then share its public link. Saved edits and media are stored only in this browser and will not transfer automatically.';
 				return;
 			}
 			const shareData={title:document.title,text:'View this website',url:window.location.href};
 			if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(shareData))){
 				try{
 					await navigator.share(shareData);
-					shareSiteStatus.textContent='Website shared.';
+					shareSiteStatus.textContent='Website link shared. Others can open it on their devices, but edits and media saved only in this browser are not included.';
 					return;
 				}catch(error){
 					if(error.name==='AbortError')return;
-					shareSiteStatus.textContent='Could not open the share menu: '+error.message;
-					return;
+					shareSiteStatus.textContent='The share menu was unavailable; trying to copy the link. '+error.message;
 				}
 			}
 			if(navigator.clipboard&&window.isSecureContext){
 				try{
 					await navigator.clipboard.writeText(window.location.href);
-					shareSiteStatus.textContent='Website link copied to clipboard.';
+					shareSiteStatus.textContent='Website link copied. Send it so others can open this site on their devices. Edits and media saved only in this browser are not included.';
 				}catch(error){
-					shareSiteStatus.textContent='Could not copy the website link: '+error.message;
+					shareSiteStatus.textContent='Could not copy the website link: '+error.message+' Copy it from the prompt instead.';
+					window.prompt('Copy this website link to share:',window.location.href);
 				}
 				return;
 			}
 			window.prompt('Copy this website link to share:',window.location.href);
+			shareSiteStatus.textContent='Copy the website link from the prompt and send it to others. Edits and media saved only in this browser are not included.';
 		});
 		const SITE_MODE_PREFERENCE_KEY='oddity-showcase-site-mode-v1';
 		const siteModeSelect=document.getElementById('site-mode-select');
