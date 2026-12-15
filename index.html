@@ -349,6 +349,9 @@
 					<option value="blog">Blog</option>
 				</select>
 			</div>
+			<button class="edit-button" id="share-site-button" type="button">Share site</button>
+			<span class="theme-status" id="share-site-status" role="status" aria-live="polite"></span>
+			<a class="edit-button" id="publish-site-button" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener noreferrer" hidden>GitHub Pages guide</a>
 			<button class="edit-button" id="edit-button" type="button">Edit page</button>
 		</div>
 	</header>
@@ -511,6 +514,38 @@
 			}catch(error){
 				themeStatus.textContent='Theme changed, but could not save the preference: '+error.message;
 			}
+		});
+		const shareSiteButton=document.getElementById('share-site-button');
+		const shareSiteStatus=document.getElementById('share-site-status');
+		const publishSiteButton=document.getElementById('publish-site-button');
+		shareSiteButton.addEventListener('click',async()=>{
+			if(!['http:','https:'].includes(window.location.protocol)){
+				publishSiteButton.hidden=false;
+				shareSiteStatus.textContent='This page is local. Upload index.html to a GitHub repository and enable GitHub Pages, then share its public URL.';
+				return;
+			}
+			const shareData={title:document.title,text:'View this website',url:window.location.href};
+			if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(shareData))){
+				try{
+					await navigator.share(shareData);
+					shareSiteStatus.textContent='Website shared.';
+					return;
+				}catch(error){
+					if(error.name==='AbortError')return;
+					shareSiteStatus.textContent='Could not open the share menu: '+error.message;
+					return;
+				}
+			}
+			if(navigator.clipboard&&window.isSecureContext){
+				try{
+					await navigator.clipboard.writeText(window.location.href);
+					shareSiteStatus.textContent='Website link copied to clipboard.';
+				}catch(error){
+					shareSiteStatus.textContent='Could not copy the website link: '+error.message;
+				}
+				return;
+			}
+			window.prompt('Copy this website link to share:',window.location.href);
 		});
 		const SITE_MODE_PREFERENCE_KEY='oddity-showcase-site-mode-v1';
 		const siteModeSelect=document.getElementById('site-mode-select');
