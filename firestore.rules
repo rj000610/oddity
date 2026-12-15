@@ -1,6 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function validShareId(value) {
+      return value is string
+        && value.matches('^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
+    }
+
     match /publicProfiles/{userId} {
       function validInterestAt(values, index) {
         return values.size() <= index
@@ -41,6 +46,81 @@ service cloud.firestore {
         && !request.resource.data.searchName.matches('.*@.*')
         && validInterests(request.resource.data.interests);
       allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /shareOwners/{ownerUid} {
+      allow get: if request.auth != null && request.auth.uid == ownerUid;
+      allow list: if false;
+      allow create: if request.auth != null
+        && request.auth.uid == ownerUid
+        && request.resource.data.keys().hasOnly(['shareId', 'ownerKey', 'public', 'createdAt'])
+        && request.resource.data.keys().hasAll(['shareId', 'ownerKey', 'public', 'createdAt'])
+        && validShareId(request.resource.data.shareId)
+        && validShareId(request.resource.data.ownerKey)
+        && request.resource.data.public is bool
+        && request.resource.data.createdAt is timestamp
+        && !exists(/databases/$(database)/documents/sharedSites/$(request.resource.data.shareId));
+      allow update: if request.auth != null
+        && request.auth.uid == ownerUid
+        && request.resource.data.keys().hasOnly(['shareId', 'ownerKey', 'public', 'createdAt'])
+        && request.resource.data.keys().hasAll(['shareId', 'ownerKey', 'public', 'createdAt'])
+        && request.resource.data.shareId == resource.data.shareId
+        && request.resource.data.ownerKey == resource.data.ownerKey
+        && validShareId(request.resource.data.shareId)
+        && validShareId(request.resource.data.ownerKey)
+        && request.resource.data.public is bool
+        && request.resource.data.createdAt is timestamp;
+      allow delete: if false;
+    }
+
+    match /sharedSites/{shareId} {
+      function ownerHasShareLink(ownerKey) {
+        return request.auth != null
+          && get(/databases/$(database)/documents/shareOwners/$(request.auth.uid)).data.shareId == shareId
+          && get(/databases/$(database)/documents/shareOwners/$(request.auth.uid)).data.ownerKey == ownerKey;
+      }
+
+      function isOwner() {
+        return ownerHasShareLink(resource.data.ownerKey);
+      }
+
+      function validSharedSite() {
+        return request.resource.data.keys().hasOnly([
+            'ownerKey', 'title', 'html', 'styles', 'theme', 'mediaVersion', 'public', 'updatedAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'ownerKey', 'title', 'html', 'styles', 'theme', 'mediaVersion', 'public', 'updatedAt'
+          ])
+          && validShareId(request.resource.data.ownerKey)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 120
+          && request.resource.data.html is string
+          && request.resource.data.html.size() <= 850000
+          && request.resource.data.styles is string
+          && request.resource.data.styles.size() <= 100000
+          && request.resource.data.theme in [
+            'classic', 'light', 'ocean', 'sunset', 'lavender', 'rose',
+            'forest', 'gold-green', 'slate', 'night', 'dark'
+          ]
+          && validShareId(request.resource.data.mediaVersion)
+          && request.resource.data.public is bool
+          && request.resource.data.updatedAt is timestamp;
+      }
+
+      allow get: if !exists(/databases/$(database)/documents/sharedSites/$(shareId))
+        || resource.data.public == true
+        || isOwner();
+      allow list: if false;
+      allow create: if validShareId(shareId)
+        && ownerHasShareLink(request.resource.data.ownerKey)
+        && validSharedSite();
+      allow update: if request.auth != null
+        && validShareId(shareId)
+        && isOwner()
+        && request.resource.data.ownerKey == resource.data.ownerKey
+        && validSharedSite();
+      allow delete: if isOwner();
     }
 
     match /{document=**} {
