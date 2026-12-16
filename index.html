@@ -405,7 +405,7 @@
 				<label for="share-password">Password</label>
 				<input id="share-password" type="password" minlength="6" autocomplete="current-password" required>
 				<div class="share-dialog-actions">
-					<button type="submit">Sign in</button>
+					<button id="share-sign-in" type="submit">Sign in</button>
 					<button class="secondary" id="share-create-account" type="button">Create owner account</button>
 				</div>
 			</form>
@@ -1676,7 +1676,12 @@
 				);
 				await loadOwnerData(credentials.user,services);
 			}catch(error){
-				shareStatus.textContent='Could not create the owner account: '+error.message;
+				if(error.code==='auth/email-already-in-use'){
+					shareStatus.textContent='An account already exists for this email. Sign in with your existing password.';
+					document.getElementById('share-sign-in').focus();
+				}else{
+					shareStatus.textContent='Could not create the owner account: '+error.message;
+				}
 			}
 		});
 		shareAuthForm.addEventListener('submit',async event=>{
