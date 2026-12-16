@@ -129,7 +129,8 @@
 		.header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; min-width: 0; margin-left: auto; }
 		.edit-button,.edit-dialog button,.edit-toolbar button { border: 1px solid var(--ink); border-radius: 22px; padding: 9px 14px; background: var(--button-bg); color: var(--button-text); font: 700 10px var(--sans); cursor: pointer; }
 		.edit-dialog button:disabled,.edit-toolbar button:disabled { opacity: .55; cursor: not-allowed; }
-		.edit-button { white-space: nowrap; }
+		.edit-button,.share-button { white-space: nowrap; }
+		.share-button { border: 1px solid var(--ink); border-radius: 22px; padding: 9px 14px; background: var(--accent-bg); color: var(--accent-text); font: 700 10px var(--sans); cursor: pointer; }
 		.add-card-button { display: none; align-items: center; gap: 6px; margin-top: 16px; border: 1px solid var(--ink); border-radius: 22px; padding: 9px 14px; background: var(--button-bg); color: var(--button-text); font: 700 10px var(--sans); cursor: pointer; }
 		body.edit-mode .add-card-button { display: inline-flex; }
 		.remove-card-button { display: none; margin-top: 14px; border: 1px solid var(--ink); border-radius: 18px; padding: 7px 10px; background: transparent; color: var(--ink); font: 700 10px var(--sans); cursor: pointer; }
@@ -142,6 +143,17 @@
 		.edit-dialog[hidden],.edit-toolbar[hidden] { display: none; }
 		.edit-dialog { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 20px; background: #18251e99; }
 		.edit-dialog-panel { width: min(420px,100%); padding: 24px; background: var(--paper); box-shadow: 0 20px 60px #18251e55; }
+		#share-dialog input { display: block; width: 100%; margin: 6px 0 12px; padding: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 14px var(--sans); }
+		.share-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+		#share-link[hidden],#share-owner-panel[hidden],#share-loading[hidden] { display: none; }
+		#share-link { overflow-wrap: anywhere; }
+		#share-status { min-height: 1.4em; }
+		html[data-share-view="loading"] body { visibility: hidden; }
+		html[data-share-view="loading"] #share-loading { display: grid; visibility: visible; }
+		html[data-share-view="error"] body > :not(#share-loading) { display: none !important; }
+		html[data-share-view="error"] #share-loading { display: grid; }
+		body.share-view #edit-button,body.share-view #share-button,body.share-view .theme-control { display: none; }
+		body.share-view .edit-dialog,body.share-view .edit-toolbar,body.share-view .media-controls,body.share-view .add-card-button,body.share-view .remove-card-button { display: none !important; }
 		.edit-dialog h2 { margin: 0 0 10px; font: 600 26px var(--serif); }
 		.edit-dialog p { color: var(--muted); font-size: 11px; line-height: 1.6; }
 		.edit-dialog label { display: block; margin: 12px 0 6px; font-size: 10px; font-weight: 700; }
@@ -304,8 +316,12 @@
 			.scroll-reveal { opacity: 1!important; transform: none!important; }
 		}
 	</style>
+	<script>
+		if(new URLSearchParams(location.search).has('share'))document.documentElement.dataset.shareView='loading';
+	</script>
 </head>
 <body>
+	<div id="share-loading" class="edit-dialog" role="status" hidden><div class="edit-dialog-panel"><h2 id="share-loading-title">Loading shared site…</h2><p id="share-loading-message">Please wait while the published site is loaded.</p></div></div>
 	<a class="skip-link" href="#main-content">Skip to main content</a>
 	<div class="announcement"><strong data-editable="announcement-title" data-site-mode-label="announcement-title">Oddity business showcase</strong> · <span data-editable="announcement-message">Replace this bar with your current promotion</span></div>
 	<header>
@@ -351,6 +367,7 @@
 				</select>
 			</div>
 			<button class="edit-button" id="edit-button" type="button">Edit page</button>
+			<button class="share-button" id="share-button" type="button">Share Site</button>
 		</div>
 	</header>
 	<div class="edit-dialog" id="edit-dialog" hidden>
@@ -375,6 +392,34 @@
 					<button id="edit-access-submit" type="submit">Unlock</button>
 				</div>
 			</form>
+		</div>
+	</div>
+	<div class="edit-dialog" id="share-dialog" hidden>
+		<div class="edit-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="share-dialog-title">
+			<h2 id="share-dialog-title">Share Site</h2>
+			<p>Let others explore your published posts and collections through your personal website link. Visitors can view published content without signing in.</p>
+			<p>Owner accounts use Firebase email/password authentication. Enable Email/Password in Firebase Authentication if sign-in is unavailable.</p>
+			<form id="share-auth-form">
+				<label for="share-email">Owner email</label>
+				<input id="share-email" type="email" autocomplete="username" required>
+				<label for="share-password">Password</label>
+				<input id="share-password" type="password" minlength="6" autocomplete="current-password" required>
+				<div class="share-dialog-actions">
+					<button type="submit">Sign in</button>
+					<button class="secondary" id="share-create-account" type="button">Create owner account</button>
+				</div>
+			</form>
+			<div id="share-owner-panel" hidden>
+				<p id="share-owner-note">Only the content shown on this page is published. Private account settings and editing controls are not shared.</p>
+				<p id="share-link" hidden><strong>Your Share Site link:</strong><br><a id="share-link-anchor" href=""></a></p>
+				<div class="share-dialog-actions">
+					<button id="share-publish" type="button">Publish / Update Share Link</button>
+					<button class="secondary" id="share-copy-link" type="button" hidden>Copy link</button>
+					<button class="secondary" id="share-revoke" type="button" hidden>Turn off sharing</button>
+				</div>
+			</div>
+			<p id="share-status" role="status" aria-live="polite"></p>
+			<div class="share-dialog-actions"><button class="secondary" id="share-close" type="button">Close</button></div>
 		</div>
 	</div>
 	<div class="edit-toolbar" id="edit-toolbar" hidden>
@@ -1036,6 +1081,7 @@
 			console.error('Could not restore additional showcase items.',error);
 		}
 		const restoreSavedMedia=async()=>{
+			if(document.documentElement.dataset.shareView==='loading')return;
 			try{
 				for(const slot of mediaSlots){
 					const blob=await mediaRequest('readonly',mediaKeyPrefix+slot.key);
@@ -1388,6 +1434,337 @@
 				revealObserver.observe(element);
 			});
 	}
+	</script>
+	<script type="module">
+		const firebaseConfig={
+			apiKey:'AIzaSyCToOK7saLVqNOw9ctJuAkhbotqZs2TgmA',
+			authDomain:'digital-showroom-838e2.firebaseapp.com',
+			projectId:'digital-showroom-838e2',
+			storageBucket:'digital-showroom-838e2.firebasestorage.app',
+			appId:'1:82566908680:web:d7e407445a4da15abbbabd'
+		};
+		const firebaseVersion='11.6.1';
+		const firebaseBase='https://www.gstatic.com/firebasejs/'+firebaseVersion+'/';
+		const shareDialog=document.getElementById('share-dialog');
+		const shareStatus=document.getElementById('share-status');
+		const shareAuthForm=document.getElementById('share-auth-form');
+		const shareOwnerPanel=document.getElementById('share-owner-panel');
+		const shareLink=document.getElementById('share-link');
+		const shareLinkAnchor=document.getElementById('share-link-anchor');
+		let firebaseServicesPromise=null;
+		let firebaseServices=null;
+		let ownerRecord=null;
+		let ownerSite=null;
+		const getFirebaseServices=()=>{
+			if(!firebaseServicesPromise){
+				firebaseServicesPromise=Promise.all([
+					import(firebaseBase+'firebase-app.js'),
+					import(firebaseBase+'firebase-auth.js'),
+					import(firebaseBase+'firebase-firestore.js'),
+					import(firebaseBase+'firebase-storage.js')
+				]).then(([appSdk,authSdk,firestoreSdk,storageSdk])=>{
+					const app=appSdk.initializeApp(firebaseConfig);
+					firebaseServices={
+						auth:authSdk.getAuth(app),
+						authSdk,
+						db:firestoreSdk.getFirestore(app),
+						firestoreSdk,
+						storage:storageSdk.getStorage(app),
+						storageSdk
+					};
+					return firebaseServices;
+				});
+			}
+			return firebaseServicesPromise;
+		};
+		const getSignedInUser=async services=>{
+			if(services.auth.currentUser)return services.auth.currentUser;
+			return new Promise((resolve,reject)=>{
+				let unsubscribe=()=>{};
+				unsubscribe=services.authSdk.onAuthStateChanged(services.auth,user=>{
+					unsubscribe();
+					resolve(user);
+				},reject);
+			});
+		};
+		const shareIdPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+		const makeShareUrl=shareId=>{
+			const url=new URL(location.href);
+			url.hash='';
+			url.search='';
+			url.searchParams.set('share',shareId);
+			return url.href;
+		};
+		const updateShareLink=shareId=>{
+			if(!shareId||!shareIdPattern.test(shareId)){
+				shareLink.hidden=true;
+				document.getElementById('share-copy-link').hidden=true;
+				document.getElementById('share-revoke').hidden=true;
+				return;
+			}
+			shareLinkAnchor.href=makeShareUrl(shareId);
+			shareLinkAnchor.textContent=shareLinkAnchor.href;
+			shareLink.hidden=false;
+			document.getElementById('share-copy-link').hidden=false;
+			document.getElementById('share-revoke').hidden=ownerRecord.public!==true;
+		};
+		const loadOwnerData=async(user,services)=>{
+			const {doc,getDoc}=services.firestoreSdk;
+			const ownerRef=doc(services.db,'shareOwners',user.uid);
+			const ownerSnapshot=await getDoc(ownerRef);
+			ownerRecord=ownerSnapshot.exists()?ownerSnapshot.data():null;
+			ownerSite=null;
+			if(ownerRecord&&shareIdPattern.test(ownerRecord.shareId)){
+				const siteSnapshot=await getDoc(doc(services.db,'sharedSites',ownerRecord.shareId));
+				ownerSite=siteSnapshot.exists()?siteSnapshot.data():null;
+			}
+			shareAuthForm.hidden=true;
+			shareOwnerPanel.hidden=false;
+			document.getElementById('share-owner-note').textContent=ownerRecord
+				?ownerRecord.public?'Your Share Site is published. Changes appear online after you update it.':'Sharing is off. Publish when you are ready to share again.'
+				:'Sign in to your owner account, unlock editing, then publish when you are ready to share.';
+			updateShareLink(ownerRecord&&ownerRecord.public?ownerRecord.shareId:null);
+			if(ownerRecord&&!ownerRecord.public)updateShareLink(ownerRecord.shareId);
+		};
+		const cleanPublishedMarkup=element=>{
+			const clone=element.cloneNode(true);
+			clone.querySelectorAll('.media-controls,.add-card-button,.remove-card-button,button[data-remove-base],button[data-remove-extra],input[type="file"]').forEach(node=>node.remove());
+			clone.querySelectorAll('*').forEach(node=>{
+				node.classList.remove('scroll-reveal','is-visible');
+				[...node.attributes].forEach(attribute=>{
+					if(attribute.name.startsWith('on')||attribute.name.startsWith('data-')||['contenteditable','spellcheck'].includes(attribute.name)){
+						node.removeAttribute(attribute.name);
+					}
+				});
+			});
+			return clone;
+		};
+		const publishSite=async()=>{
+			if(!document.body.classList.contains('edit-mode'))throw new Error('Unlock Edit page before publishing.');
+			if(!location.protocol.startsWith('http'))throw new Error('Open the site through Firebase Hosting or another HTTPS web address before sharing.');
+			const services=await getFirebaseServices();
+			const user=await getSignedInUser(services);
+			if(!user)throw new Error('Sign in to your Firebase owner account before publishing.');
+			const {doc,getDoc,setDoc,serverTimestamp}=services.firestoreSdk;
+			const {ref,uploadBytes,getDownloadURL}=services.storageSdk;
+			let shareId=ownerRecord&&ownerRecord.shareId;
+			let ownerKey=ownerRecord&&ownerRecord.ownerKey;
+			const mediaVersion=crypto.randomUUID();
+			if(!shareId||!ownerKey){
+				shareId=crypto.randomUUID();
+				ownerKey=crypto.randomUUID();
+				const ownerRef=doc(services.db,'shareOwners',user.uid);
+				const currentOwner=await getDoc(ownerRef);
+				const createdAt=currentOwner.exists()?currentOwner.data().createdAt:serverTimestamp();
+				await setDoc(ownerRef,{shareId,ownerKey,public:true,createdAt});
+				ownerRecord={shareId,ownerKey,public:true,createdAt};
+			}
+			let previousMediaFiles=[];
+			if(ownerSite&&ownerSite.public===true&&ownerSite.mediaVersion){
+				try{
+					const previousMedia=await services.storageSdk.listAll(ref(services.storage,'sharedSites/'+shareId+'/'+ownerSite.mediaVersion));
+					previousMediaFiles=previousMedia.items;
+				}catch(error){
+					throw new Error('Could not prepare to replace previously published media: '+error.message);
+				}
+			}
+			await mediaRestorePromise;
+			const publishedMain=cleanPublishedMarkup(document.getElementById('main-content'));
+			for(const slot of mediaSlots){
+				const preview=publishedMain.querySelector('#'+CSS.escape(slot.key));
+				if(!preview)continue;
+				const blob=await mediaRequest('readonly',mediaKeyPrefix+slot.key);
+				if(!blob){preview.removeAttribute('src');preview.hidden=true;continue}
+				const storagePath='sharedSites/'+shareId+'/'+mediaVersion+'/'+encodeURIComponent(slot.key);
+				const mediaRef=ref(services.storage,storagePath);
+				await uploadBytes(mediaRef,blob,{contentType:blob.type||(slot.kind==='video'?'video/mp4':'image/jpeg')});
+				preview.src=await getDownloadURL(mediaRef);
+				preview.hidden=false;
+				const placeholder=publishedMain.querySelector('#'+CSS.escape(slot.placeholder));
+				if(placeholder)placeholder.hidden=true;
+			}
+			const publishedFooter=cleanPublishedMarkup(document.querySelector('footer'));
+			const styles=document.querySelector('style').textContent;
+			const siteData={
+				ownerKey,
+				title:document.title.slice(0,120)||'Shared Site',
+				html:publishedMain.outerHTML+'\n'+publishedFooter.outerHTML,
+				styles,
+				theme:document.documentElement.dataset.theme||'classic',
+				mediaVersion,
+				public:true,
+				updatedAt:serverTimestamp()
+			};
+			await setDoc(doc(services.db,'sharedSites',shareId),siteData);
+			const ownerRef=doc(services.db,'shareOwners',user.uid);
+			const ownerSnapshot=await getDoc(ownerRef);
+			const createdAt=ownerSnapshot.exists()?ownerSnapshot.data().createdAt:serverTimestamp();
+			await setDoc(ownerRef,{shareId,ownerKey,public:true,createdAt});
+			ownerRecord={shareId,ownerKey,public:true,createdAt};
+			ownerSite=siteData;
+			updateShareLink(shareId);
+			document.getElementById('share-owner-note').textContent='Your Share Site is published. Changes appear online after you update it.';
+			const cleanupErrors=[];
+			for(const mediaFile of previousMediaFiles){
+				try{await services.storageSdk.deleteObject(mediaFile)}
+				catch(error){if(error.code!=='storage/object-not-found')cleanupErrors.push(error.message)}
+			}
+			shareStatus.textContent=cleanupErrors.length
+				?'Your site is published, but some old media could not be revoked: '+cleanupErrors.join('; ')
+				:'Your site is published. Copy the link to share it.';
+		};
+		const revokeShareSite=async()=>{
+			const services=await getFirebaseServices();
+			const user=await getSignedInUser(services);
+			if(!user||!ownerRecord)throw new Error('Sign in to the owner account first.');
+			const {doc,getDoc,setDoc,serverTimestamp}=services.firestoreSdk;
+			const {ref,listAll,deleteObject}=services.storageSdk;
+			const siteRef=doc(services.db,'sharedSites',ownerRecord.shareId);
+			const ownerRef=doc(services.db,'shareOwners',user.uid);
+			const siteSnapshot=await getDoc(siteRef);
+			if(!siteSnapshot.exists())throw new Error('Publish the Share Site before changing its sharing status.');
+			const site=siteSnapshot.data();
+			let mediaFiles=[];
+			if(site.public&&site.mediaVersion){
+				try{
+					const listing=await listAll(ref(services.storage,'sharedSites/'+ownerRecord.shareId+'/'+site.mediaVersion));
+					mediaFiles=listing.items;
+				}catch(error){
+					throw new Error('Could not prepare to revoke media access: '+error.message);
+				}
+			}
+			await setDoc(siteRef,{...site,public:false,updatedAt:serverTimestamp()});
+			const ownerSnapshot=await getDoc(ownerRef);
+			await setDoc(ownerRef,{...ownerSnapshot.data(),public:false});
+			ownerRecord.public=false;
+			ownerSite={...site,public:false};
+			updateShareLink(ownerRecord.shareId);
+			document.getElementById('share-owner-note').textContent='Sharing is off. The public link no longer opens your site.';
+			shareStatus.textContent='Sharing is off. Removing published media access…';
+			const cleanupErrors=[];
+			for(const mediaFile of mediaFiles){
+				try{await deleteObject(mediaFile)}
+				catch(error){if(error.code!=='storage/object-not-found')cleanupErrors.push(error.message)}
+			}
+			shareStatus.textContent=cleanupErrors.length
+				?'Sharing is off, but some media could not be revoked: '+cleanupErrors.join('; ')
+				:'Sharing is off and published media access has been removed.';
+		};
+		const openShareDialog=async()=>{
+			shareDialog.hidden=false;
+			shareStatus.textContent='';
+			try{
+				const services=await getFirebaseServices();
+				const user=await getSignedInUser(services);
+				if(user)await loadOwnerData(user,services);
+			}catch(error){
+				shareStatus.textContent='Could not connect to Firebase: '+error.message;
+			}
+		};
+		document.getElementById('share-button').addEventListener('click',openShareDialog);
+		document.getElementById('share-close').addEventListener('click',()=>{shareDialog.hidden=true});
+		shareDialog.addEventListener('click',event=>{if(event.target===shareDialog)shareDialog.hidden=true});
+		document.getElementById('share-create-account').addEventListener('click',async()=>{
+			shareStatus.textContent='';
+			try{
+				const services=await getFirebaseServices();
+				const {createUserWithEmailAndPassword}=services.authSdk;
+				const credentials=await createUserWithEmailAndPassword(
+					services.auth,
+					document.getElementById('share-email').value.trim(),
+					document.getElementById('share-password').value
+				);
+				await loadOwnerData(credentials.user,services);
+			}catch(error){
+				shareStatus.textContent='Could not create the owner account: '+error.message;
+			}
+		});
+		shareAuthForm.addEventListener('submit',async event=>{
+			event.preventDefault();
+			shareStatus.textContent='';
+			try{
+				const services=await getFirebaseServices();
+				const {signInWithEmailAndPassword}=services.authSdk;
+				const credentials=await signInWithEmailAndPassword(
+					services.auth,
+					document.getElementById('share-email').value.trim(),
+					document.getElementById('share-password').value
+				);
+				await loadOwnerData(credentials.user,services);
+			}catch(error){
+				shareStatus.textContent='Could not sign in: '+error.message;
+			}
+		});
+		document.getElementById('share-publish').addEventListener('click',async event=>{
+			const button=event.currentTarget;
+			button.disabled=true;
+			shareStatus.textContent='Publishing your page and media…';
+			try{await publishSite()}
+			catch(error){shareStatus.textContent='Could not publish the Share Site: '+error.message}
+			finally{button.disabled=false}
+		});
+		document.getElementById('share-copy-link').addEventListener('click',async()=>{
+			try{
+				await navigator.clipboard.writeText(shareLinkAnchor.href);
+				shareStatus.textContent='Share link copied.';
+			}catch(error){
+				shareStatus.textContent='Could not copy the link. Select and copy the link above.';
+			}
+		});
+		document.getElementById('share-revoke').addEventListener('click',async event=>{
+			const button=event.currentTarget;
+			button.disabled=true;
+			shareStatus.textContent='Turning off sharing…';
+			try{await revokeShareSite()}
+			catch(error){shareStatus.textContent='Could not turn off sharing: '+error.message}
+			finally{button.disabled=false}
+		});
+		const loadPublicShare=async shareId=>{
+			const status=document.getElementById('share-loading');
+			const title=document.getElementById('share-loading-title');
+			const message=document.getElementById('share-loading-message');
+			document.documentElement.dataset.shareView='loading';
+			status.hidden=false;
+			try{
+				if(!shareIdPattern.test(shareId))throw new Error('This Share Site link is invalid.');
+				const services=await getFirebaseServices();
+				const {doc,getDoc}=services.firestoreSdk;
+				const snapshot=await getDoc(doc(services.db,'sharedSites',shareId));
+				if(!snapshot.exists()||snapshot.data().public!==true)throw new Error('This Share Site is unavailable or has been turned off.');
+				const data=snapshot.data();
+				if(typeof data.html!=='string'||typeof data.title!=='string'||typeof data.styles!=='string')throw new Error('The published Share Site is incomplete.');
+				const parsed=new DOMParser().parseFromString('<!doctype html><body>'+data.html+'</body>','text/html');
+				parsed.querySelectorAll('script,iframe,object,embed,form,input,button,style,link,meta,base,.media-controls,.add-card-button,.remove-card-button').forEach(node=>node.remove());
+				parsed.querySelectorAll('*').forEach(node=>{
+					[...node.attributes].forEach(attribute=>{
+						if(attribute.name.startsWith('on')
+							||attribute.name.startsWith('data-')
+							||attribute.name==='contenteditable'
+							||attribute.name==='spellcheck'
+							||(['href','src'].includes(attribute.name)&&/^\s*(javascript|data):/i.test(attribute.value))){
+							node.removeAttribute(attribute.name);
+						}
+					});
+				});
+				const sharedMain=parsed.querySelector('main');
+				const sharedFooter=parsed.querySelector('footer');
+				if(!sharedMain||!sharedFooter)throw new Error('The published Share Site content is invalid.');
+				document.getElementById('main-content').replaceWith(sharedMain);
+				document.querySelector('footer').replaceWith(sharedFooter);
+				document.title=data.title;
+				document.documentElement.dataset.theme=data.theme;
+				document.body.classList.add('share-view');
+				document.body.classList.remove('edit-mode');
+				status.hidden=true;
+				document.documentElement.dataset.shareView='public';
+			}catch(error){
+				title.textContent='Share Site unavailable';
+				message.textContent=error.message||'Could not load this Share Site.';
+				document.documentElement.dataset.shareView='error';
+			}
+		};
+		const requestedShare=new URLSearchParams(location.search).get('share');
+		if(requestedShare)loadPublicShare(requestedShare);
 	</script>
 	
 </body>
